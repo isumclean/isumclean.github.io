@@ -586,23 +586,23 @@
     display:grid;gap:12px;
   }
   .case-card{
-    display:grid;grid-template-columns:118px minmax(0,1fr);gap:13px;
-    height:100%;padding:10px;
+    display:grid;grid-template-columns:1fr;gap:0;
+    height:100%;padding:0;overflow:hidden;
     background:var(--card);border:1px solid var(--line-l);border-radius:2px;
     transition:border-color .22s ease,transform .22s ease,box-shadow .22s ease;
   }
   .case-card:hover{border-color:var(--gold);transform:translateY(-2px);box-shadow:0 18px 34px -28px rgba(26,24,20,.8)}
   .case-thumb{display:block;overflow:hidden;background:#1A1A20}
-  .case-thumb img{width:100%;height:100%;object-fit:cover;aspect-ratio:3/4}
-  .case-body{display:grid;align-content:start;gap:4px;min-width:0;padding:2px 0}
+  .case-thumb img{width:100%;height:100%;object-fit:cover;aspect-ratio:16/10}
+  .case-body{display:grid;align-content:start;gap:5px;min-width:0;padding:13px 15px 15px}
   .case-meta{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--gold-dp)}
   .case-name{
     font-size:15.2px;font-weight:650;line-height:1.42;letter-spacing:-0.022em;
     color:var(--t-l);word-break:keep-all;
   }
   .case-sum{
-    font-size:13px;line-height:1.65;color:var(--t-lm);word-break:keep-all;
-    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+    font-size:13.2px;line-height:1.65;color:var(--t-lm);word-break:keep-all;
+    display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
   }
   .case-tag{margin-top:2px;font-family:var(--mono);font-size:10.5px;letter-spacing:.03em;color:#5D574C}
   .case-more{
@@ -711,11 +711,8 @@
     .appliance .txt{align-self:center;padding:34px 34px}
     .ch-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
     .case-list{grid-template-columns:1fr 1fr}
-    .case-card{grid-template-columns:1fr;gap:0;padding:0;overflow:hidden}
-    .case-thumb img{aspect-ratio:16/10}
-    .case-body{padding:14px 16px 16px;gap:6px}
     .case-name{font-size:16.5px}
-    .case-sum{font-size:13.4px;-webkit-line-clamp:3}
+    .case-sum{font-size:13.8px;-webkit-line-clamp:3}
   }
   @media (min-width:900px){
     .hero{padding-top:calc(104px + env(safe-area-inset-top));padding-bottom:clamp(64px,7vw,96px)}
@@ -1063,7 +1060,7 @@
             <span class="case-body">
               <span class="case-meta">경기 고양시 일산동구 · 2룸 · 입주청소</span>
               <span class="case-name">일산 장항동 엠씨티오피스텔 입주청소</span>
-              <span class="case-sum">창문 결로로 생긴 곰팡이와 천장·벽면 니코틴, 보조주방까지 직영팀 3명이 작업했습니다.</span>
+              <span class="case-sum">결로로 생긴 곰팡이와 천장·벽면 니코틴, 보조주방까지 3명이 작업했습니다.</span>
               <span class="case-tag">투룸 33만 원 · 정찰제</span>
             </span>
           </a>
@@ -1074,7 +1071,7 @@
             <span class="case-body">
               <span class="case-meta">서울 강서구 마곡 · 3룸 · 인테리어 후 청소</span>
               <span class="case-name">서울 강서구 마곡수명산파크 인테리어 후 청소</span>
-              <span class="case-sum">공사 잔여물을 구역별로 걷어내고, 컬비(KIRBY) 장비로 미세분진을 흡입해 마무리했습니다.</span>
+              <span class="case-sum">공사 잔여물을 걷어내고 컬비(KIRBY)로 미세분진을 흡입해 마무리했습니다.</span>
               <span class="case-tag">3룸 44만 원 · 정찰제</span>
             </span>
           </a>

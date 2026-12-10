@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="아이숨클린">
+  <rect width="32" height="32" rx="5" fill="#0F0F12"/>
+  <rect x="1.6" y="1.6" width="28.8" height="28.8" rx="3.6" fill="none" stroke="#C29B57" stroke-opacity=".55" stroke-width=".9"/>
+  <g fill="none" stroke="#E3C894" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M9 13.4v10.4"/>
+    <path d="M23.4 13.4h-4.2a2.9 2.9 0 0 0 0 5.8h1.6a2.9 2.9 0 0 1 0 5.8h-4.2"/>
+  </g>
+  <circle cx="9" cy="9.3" r="1.9" fill="#E3C894"/>
+</svg>

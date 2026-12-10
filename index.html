@@ -22,7 +22,8 @@
 <meta name="twitter:title" content="아이숨클린 | 입주·이사청소 정찰제 (서울·경기)">
 <meta name="twitter:description" content="직영팀 직접 시공, 방 개수 정찰제. 현장 추가금 없이 안내한 금액 그대로. 상담 010-3018-9441.">
 <meta name="twitter:image" content="https://isumclean.github.io/images/hero-team.jpg">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230F0F12'/%3E%3Crect x='9' y='11' width='14' height='2.6' fill='%23C29B57'/%3E%3Crect x='11' y='18' width='10' height='2' fill='%23E3C894'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="images/hero-team.jpg">
 
 <script type="application/ld+json">
 {
@@ -578,6 +579,41 @@
   .ch-foot b{font-weight:600;color:var(--t-l)}
   .ch-foot a{font-family:var(--mono);font-size:12.5px;color:var(--gold-dp);border-bottom:1px solid rgba(140,106,46,.35);padding-bottom:1px}
 
+  /* ---------- cases ---------- */
+  .cases-sec{background:var(--paper);position:relative;overflow:hidden}
+  .case-list{
+    margin:clamp(24px,4.6vw,38px) 0 0;padding:0;list-style:none;
+    display:grid;gap:12px;
+  }
+  .case-card{
+    display:grid;grid-template-columns:118px minmax(0,1fr);gap:13px;
+    height:100%;padding:10px;
+    background:var(--card);border:1px solid var(--line-l);border-radius:2px;
+    transition:border-color .22s ease,transform .22s ease,box-shadow .22s ease;
+  }
+  .case-card:hover{border-color:var(--gold);transform:translateY(-2px);box-shadow:0 18px 34px -28px rgba(26,24,20,.8)}
+  .case-thumb{display:block;overflow:hidden;background:#1A1A20}
+  .case-thumb img{width:100%;height:100%;object-fit:cover;aspect-ratio:3/4}
+  .case-body{display:grid;align-content:start;gap:4px;min-width:0;padding:2px 0}
+  .case-meta{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--gold-dp)}
+  .case-name{
+    font-size:15.2px;font-weight:650;line-height:1.42;letter-spacing:-0.022em;
+    color:var(--t-l);word-break:keep-all;
+  }
+  .case-sum{
+    font-size:13px;line-height:1.65;color:var(--t-lm);word-break:keep-all;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  }
+  .case-tag{margin-top:2px;font-family:var(--mono);font-size:10.5px;letter-spacing:.03em;color:#5D574C}
+  .case-more{
+    margin-top:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:14px 16px;border:1px solid rgba(140,106,46,.28);border-radius:2px;
+    background:rgba(255,253,248,.7);font-size:13.5px;font-weight:600;color:var(--t-l);
+    transition:border-color .2s ease,transform .2s ease;
+  }
+  .case-more:hover{border-color:var(--gold);transform:translateY(-2px)}
+  .case-more span{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.04em;color:var(--gold-dp)}
+
   /* ---------- closing ---------- */
   .closing{background:var(--ink);color:var(--t-d);text-align:left;position:relative;overflow:hidden}
   .closing::before{
@@ -674,6 +710,12 @@
     .appliance img{aspect-ratio:auto;min-height:280px}
     .appliance .txt{align-self:center;padding:34px 34px}
     .ch-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .case-list{grid-template-columns:1fr 1fr}
+    .case-card{grid-template-columns:1fr;gap:0;padding:0;overflow:hidden}
+    .case-thumb img{aspect-ratio:16/10}
+    .case-body{padding:14px 16px 16px;gap:6px}
+    .case-name{font-size:16.5px}
+    .case-sum{font-size:13.4px;-webkit-line-clamp:3}
   }
   @media (min-width:900px){
     .hero{padding-top:calc(104px + env(safe-area-inset-top));padding-bottom:clamp(64px,7vw,96px)}
@@ -1005,11 +1047,52 @@
     </div>
   </section>
 
+  <!-- ===== 05 cases ===== -->
+  <section class="sec cases-sec" id="cases">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="sec-no">05 / CASES</p>
+        <h2>최근 작업 사례</h2>
+        <p class="sec-lead">지역·구조·투입 인원·금액과 실제 현장 사진을 그대로 정리했습니다. 블로그 원문과 함께 보실 수 있습니다.</p>
+      </div>
+
+      <ul class="case-list">
+        <li class="reveal">
+          <a class="case-card" href="cases/ilsan-janghang-emcity-officetel.html">
+            <span class="case-thumb"><img src="images/cases/janghang-emcity-01.jpg" width="773" height="1031" alt="일산 장항동 엠씨티오피스텔 입주청소 현장에서 직원이 창틀을 닦는 모습" loading="lazy"></span>
+            <span class="case-body">
+              <span class="case-meta">경기 고양시 일산동구 · 2룸 · 입주청소</span>
+              <span class="case-name">일산 장항동 엠씨티오피스텔 입주청소</span>
+              <span class="case-sum">창문 결로로 생긴 곰팡이와 천장·벽면 니코틴, 보조주방까지 직영팀 3명이 작업했습니다.</span>
+              <span class="case-tag">투룸 33만 원 · 정찰제</span>
+            </span>
+          </a>
+        </li>
+        <li class="reveal">
+          <a class="case-card" href="cases/magok-sumyeongsan-interior.html">
+            <span class="case-thumb"><img src="images/cases/magok-sumyeongsan-01.jpg" width="773" height="1031" alt="인테리어 후 청소가 끝난 마곡수명산파크 3룸 거실" loading="lazy"></span>
+            <span class="case-body">
+              <span class="case-meta">서울 강서구 마곡 · 3룸 · 인테리어 후 청소</span>
+              <span class="case-name">서울 강서구 마곡수명산파크 인테리어 후 청소</span>
+              <span class="case-sum">공사 잔여물을 구역별로 걷어내고, 컬비(KIRBY) 장비로 미세분진을 흡입해 마무리했습니다.</span>
+              <span class="case-tag">3룸 44만 원 · 정찰제</span>
+            </span>
+          </a>
+        </li>
+      </ul>
+
+      <a class="case-more reveal" href="cases/">
+        작업 사례 전체 보기
+        <span>VIEW ALL →</span>
+      </a>
+    </div>
+  </section>
+
   <!-- ===== 06 faq ===== -->
   <section class="sec sec--paper" id="faq">
     <div class="wrap">
       <div class="sec-head reveal">
-        <p class="sec-no">05 / FAQ</p>
+        <p class="sec-no">06 / FAQ</p>
         <h2>자주 묻는 질문</h2>
         <p class="sec-lead">상담 전에 가장 많이 물으시는 다섯 가지입니다.</p>
       </div>
@@ -1076,7 +1159,7 @@
   <!-- ===== 06 channels ===== -->
   <section class="sec channels" id="channels">
     <div class="wrap">
-      <p class="sec-no reveal">06 / CHANNELS</p>
+      <p class="sec-no reveal">07 / CHANNELS</p>
       <h2 class="reveal">아이숨클린 공식 채널</h2>
       <p class="ch-lead reveal">현장 사진과 후기는 채널마다 조금씩 다르게 올라갑니다. 아래 다섯 곳이 아이숨클린이 직접 운영하는 공식 채널입니다.</p>
 
@@ -1140,7 +1223,7 @@
   <!-- ===== 07 closing ===== -->
   <section class="sec closing" id="contact">
     <div class="wrap">
-      <p class="sec-no reveal">07 / CONTACT</p>
+      <p class="sec-no reveal">08 / CONTACT</p>
       <h2 class="reveal">상담 및 예약</h2>
       <p class="reveal">서울·경기 전역에서 진행합니다. 지역과 방 구조만 알려 주시면 금액은 바로 나옵니다.</p>
 

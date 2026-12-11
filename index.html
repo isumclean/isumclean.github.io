@@ -57,8 +57,22 @@
     "https://www.threads.com/@i_sum_clean",
     "https://blog.naver.com/i-sum_",
     "https://m.place.naver.com/place/2043505256",
-    "https://www.daangn.com/kr/local-profile/vdnc4v7cd1w7/"
+    "https://www.daangn.com/kr/local-profile/vdnc4v7cd1w7/",
+    "https://cleanbell.co.kr/interview/38"
   ],
+  "subjectOf": {
+    "@type": "Article",
+    "name": "추가금 없는 정찰제 입주청소 업체, 아이숨클린 인터뷰 (서울·경기 입주청소·이사청소)",
+    "url": "https://cleanbell.co.kr/interview/38",
+    "datePublished": "2026-12-09",
+    "inLanguage": "ko-KR",
+    "about": { "@id": "https://isumclean.github.io/#business" },
+    "publisher": {
+      "@type": "Organization",
+      "name": "클린벨",
+      "url": "https://cleanbell.co.kr/"
+    }
+  },
   "makesOffer": [
     { "@type": "Offer", "name": "원룸 입주청소", "price": "220000", "priceCurrency": "KRW" },
     { "@type": "Offer", "name": "투룸 입주청소", "price": "330000", "priceCurrency": "KRW" },
@@ -114,6 +128,14 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "거실 및 방, 주방, 욕실 및 화장실, 베란다 및 다용도실, 창문 및 기타까지 기본으로 진행합니다. 천장·벽면 먼지, 붙박이장 내부, 후드와 타일, 욕실 물때, 창틀과 현관까지 포함이고, 실내 전체 분진과 잔여 먼지 제거, 기본 곰팡이·니코틴 제거와 피톤치드 케어까지 마무리합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "클린벨 인터뷰에 소개된 업체인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. 청소업체 비교 플랫폼 클린벨이 2026년 12월 9일 아이숨클린을 우수업체로 인터뷰해 소개했습니다. 클린벨 평점은 5.0이고, 인터뷰에서도 정찰제와 사전 안내 금액 외 현장 추가금 없음, 직영팀 시공 원칙을 그대로 밝혔습니다. 인터뷰 전문은 https://cleanbell.co.kr/interview/38 에서 볼 수 있습니다."
       }
     }
   ]
@@ -257,6 +279,19 @@
     word-break:keep-all;
   }
 
+  .hero-verify{
+    margin-top:18px;display:inline-flex;align-items:center;gap:9px;
+    padding:8px 13px;border:1px solid rgba(194,155,87,.40);border-radius:2px;
+    background:rgba(194,155,87,.07);
+    font-size:12.6px;font-weight:500;letter-spacing:-0.01em;color:#E9E2D5;
+    word-break:keep-all;
+    transition:border-color .2s ease,background-color .2s ease;
+  }
+  .hero-verify::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--gold);flex:none}
+  .hero-verify b{font-family:var(--mono);font-weight:600;letter-spacing:.02em;color:var(--gold-lt)}
+  .hero-verify svg{width:12px;height:12px;flex:none;color:var(--gold);opacity:.85}
+  .hero-verify:hover{border-color:var(--gold);background:rgba(194,155,87,.14)}
+
   .hero-photo{position:relative;margin:0}
   .hero-photo .frame{
     position:relative;padding:8px;border:1px solid rgba(194,155,87,.42);
@@ -336,6 +371,43 @@
   .promise h3{grid-area:t;font-size:17px;font-weight:650;letter-spacing:-0.02em;line-height:1.5;word-break:keep-all}
   .promise p{grid-area:d;margin-top:7px;font-size:14.5px;line-height:1.78;color:var(--t-lm)}
   .promise p b{color:var(--t-l);font-weight:600}
+
+  /* ---------- external verification (클린벨 인터뷰) ---------- */
+  .verified{
+    margin-top:clamp(24px,4vw,34px);
+    display:grid;gap:16px;
+    padding:22px 20px;
+    background:var(--card);
+    border:1px solid rgba(140,106,46,.26);border-left:3px solid var(--gold);border-radius:2px;
+    box-shadow:0 20px 40px -38px rgba(26,24,20,.55);
+  }
+  .verified-badge{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--gold-dp);
+  }
+  .verified-badge::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--gold);flex:none}
+  .verified h3{
+    margin-top:9px;
+    font-size:clamp(16px,4vw,18.5px);font-weight:650;line-height:1.5;
+    letter-spacing:-0.022em;color:var(--t-l);word-break:keep-all;
+  }
+  .verified-score{
+    display:inline-block;margin-left:6px;padding:2px 8px;border-radius:2px;
+    background:rgba(194,155,87,.16);border:1px solid rgba(140,106,46,.24);
+    font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.02em;color:var(--gold-dp);
+    vertical-align:2px;white-space:nowrap;
+  }
+  .verified-text{margin-top:8px;font-size:14.2px;line-height:1.8;color:var(--t-lm);word-break:keep-all}
+  .verified-text b{color:var(--t-l);font-weight:600}
+  .verified-link{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;justify-self:start;
+    min-height:46px;padding:0 18px;border:1px solid rgba(140,106,46,.34);border-radius:2px;
+    background:rgba(255,253,248,.7);
+    font-size:13.5px;font-weight:600;color:var(--t-l);
+    transition:border-color .2s ease,transform .2s ease;
+  }
+  .verified-link svg{width:14px;height:14px;flex:none;color:var(--gold-dp)}
+  .verified-link:hover{border-color:var(--gold);transform:translateY(-1px)}
 
   /* ---------- price sheet ---------- */
   .sheet{
@@ -694,6 +766,7 @@
     .promises{grid-template-columns:1fr 1fr}
     .promise:nth-child(odd){padding-right:34px;border-right:1px solid var(--line-l)}
     .promise:nth-child(even){padding-left:34px}
+    .verified{grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:28px;padding:26px 26px}
     .inc-grid{grid-template-columns:1fr 1fr;column-gap:0}
     .inc{padding:28px 0;grid-template-columns:38px minmax(0,1fr);gap:0 14px}
     .inc h3{font-size:17px}
@@ -780,6 +853,11 @@
             <p class="hero-sig-brand"><span>i-sum CLEAN</span><i aria-hidden="true">|</i>아이숨클린</p>
             <p class="hero-sig-scope">서울·경기 입주청소 · 이사청소 · 거주청소 · 상업시설 청소</p>
           </div>
+
+          <a class="hero-verify" href="https://cleanbell.co.kr/interview/38" target="_blank" rel="noopener">
+            클린벨 우수업체 인터뷰 <b>평점 5.0</b>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M9.5 7H17v7.5"/></svg>
+          </a>
 
           <div class="hero-actions">
             <a class="btn btn--gold" href="tel:01030189441">
@@ -919,6 +997,18 @@
           <p>현장마다 <b>새 걸레</b>로 시작합니다. 앞집의 먼지를 다음 집으로 옮기지 않습니다.</p>
         </article>
       </div>
+
+      <article class="verified reveal">
+        <div class="verified-main">
+          <p class="verified-badge">Cleanbell Partner Interview · 2026.12.09</p>
+          <h3>클린벨 우수업체 공식 인터뷰<span class="verified-score">평점 5.0</span></h3>
+          <p class="verified-text">청소업체를 직접 만나 소개하는 플랫폼 <b>클린벨</b>이 「추가금 없는 정찰제 입주청소 업체, 아이숨클린 인터뷰」로 아이숨클린을 우수업체로 소개했습니다. <b>정찰제</b>와 <b>현장 추가금 없음</b>, <b>직영팀 시공</b> 원칙을 인터뷰에서도 그대로 밝혔습니다.</p>
+        </div>
+        <a class="verified-link" href="https://cleanbell.co.kr/interview/38" target="_blank" rel="noopener" aria-label="클린벨 우수업체 인터뷰 전문 새 창에서 열기">
+          인터뷰 전문 보기
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M9.5 7H17v7.5"/></svg>
+        </a>
+      </article>
     </div>
   </section>
 
@@ -1146,7 +1236,7 @@
       <div class="sec-head reveal">
         <p class="sec-no">06 / FAQ</p>
         <h2>자주 묻는 질문</h2>
-        <p class="sec-lead">상담 전에 가장 많이 물으시는 다섯 가지입니다.</p>
+        <p class="sec-lead">상담 전에 가장 많이 물으시는 여섯 가지입니다.</p>
       </div>
 
       <div class="faq">
@@ -1202,6 +1292,17 @@
           </button>
           <div class="faq-a" id="faq-a5" role="region">
             <div><p>거실 및 방, 주방, 욕실 및 화장실, 베란다 및 다용도실, 창문 및 기타까지 기본으로 진행합니다. 천장·벽면 먼지, 붙박이장 내부, 후드와 타일, 욕실 물때, 창틀과 현관까지 포함이고, <b>실내 전체 분진과 잔여 먼지 제거</b>, 기본 곰팡이·니코틴 제거와 피톤치드 케어까지 마무리합니다.</p></div>
+          </div>
+        </div>
+
+        <div class="faq-item reveal">
+          <button type="button" class="faq-q" aria-expanded="false" aria-controls="faq-a6">
+            <span class="n">Q6</span>
+            <span class="t">클린벨 인터뷰에 소개된 업체인가요?</span>
+            <span class="faq-sign" aria-hidden="true"></span>
+          </button>
+          <div class="faq-a" id="faq-a6" role="region">
+            <div><p>네. 청소업체 비교 플랫폼 <b>클린벨</b>이 2026년 12월 9일 아이숨클린을 우수업체로 인터뷰해 소개했습니다(클린벨 평점 5.0). 인터뷰에서도 <b>정찰제</b>와 사전 안내 금액 외 <b>현장 추가금 없음</b>, <b>직영팀 시공</b> 원칙을 그대로 밝혔습니다. <a href="https://cleanbell.co.kr/interview/38" target="_blank" rel="noopener">인터뷰 전문 보기</a></p></div>
           </div>
         </div>
       </div>
@@ -1294,6 +1395,7 @@
           <div><dt>지역</dt><dd>서울·경기</dd></div>
           <div><dt>사업자</dt><dd>680-48-01258</dd></div>
           <div><dt>주소</dt><dd>경기도 고양시 일산서구 산현로 15, 501-A36호</dd></div>
+          <div><dt>인터뷰</dt><dd><a href="https://cleanbell.co.kr/interview/38" target="_blank" rel="noopener">클린벨 우수업체 인터뷰</a> · 평점 5.0</dd></div>
           <div><dt>블로그</dt><dd><a href="https://blog.naver.com/i-sum_" target="_blank" rel="noopener">blog.naver.com/i-sum_</a></dd></div>
           <div><dt>인스타</dt><dd><a href="https://www.instagram.com/i_sum_clean/" target="_blank" rel="noopener">@i_sum_clean</a> · <a href="https://www.threads.com/@i_sum_clean" target="_blank" rel="noopener">스레드</a></dd></div>
           <div><dt>플레이스</dt><dd><a href="https://m.place.naver.com/place/2043505256" target="_blank" rel="noopener">네이버 플레이스</a> · 리뷰·예약</dd></div>

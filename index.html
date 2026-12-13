@@ -688,6 +688,27 @@
   .case-more:hover{border-color:var(--gold);transform:translateY(-2px)}
   .case-more span{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.04em;color:var(--gold-dp)}
 
+  /* ---------- area links ---------- */
+  .area-block{margin-top:clamp(30px,5vw,46px);padding-top:clamp(24px,4vw,34px);border-top:1px solid rgba(140,106,46,.22)}
+  .area-k{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;color:var(--gold-dp)}
+  .area-block h3{margin-top:9px;font-size:clamp(17px,3.6vw,20px);line-height:1.4;font-weight:700;letter-spacing:-0.026em;color:var(--t-l);word-break:keep-all}
+  .area-block .area-lead{margin-top:9px;font-size:13.4px;line-height:1.72;color:var(--t-lm);word-break:keep-all;max-width:40em}
+  .area-list{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+  .area-list a{
+    display:grid;grid-template-columns:1fr auto;grid-template-areas:"ar an" "as as";
+    align-items:center;gap:4px 12px;padding:14px 15px;
+    background:var(--card);border:1px solid var(--line-l);border-radius:2px;
+    transition:border-color .2s ease,transform .2s ease;
+  }
+  .area-list a:hover{border-color:var(--gold);transform:translateY(-2px)}
+  .area-list .ar{grid-area:ar;font-size:14.6px;font-weight:650;letter-spacing:-0.02em;color:var(--t-l);white-space:nowrap}
+  .area-list .as{grid-area:as;font-size:12.4px;line-height:1.55;color:var(--t-lm);word-break:keep-all}
+  .area-list .an{grid-area:an;display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:10.5px;color:var(--gold-dp);white-space:nowrap}
+  @media (min-width:700px){
+    .area-list a{grid-template-columns:132px 1fr auto;grid-template-areas:"ar as an"}
+    .area-list .as{font-size:13px}
+  }
+
   /* ---------- closing ---------- */
   .closing{background:var(--ink);color:var(--t-d);text-align:left;position:relative;overflow:hidden}
   .closing::before{
@@ -1306,6 +1327,39 @@
         작업 사례 전체 보기
         <span>VIEW ALL →</span>
       </a>
+
+      <div class="area-block reveal">
+        <p class="area-k">지역별 안내</p>
+        <h3>우리 동네 사례와 답을 먼저 보기</h3>
+        <p class="area-lead">지역마다 그곳에서 진행한 현장과 자주 받는 질문을 따로 모았습니다. 요금은 어느 지역이나 같은 방 개수 정찰제입니다.</p>
+        <ul class="area-list">
+          <li>
+            <a href="https://isumclean.github.io/areas/ilsan-goyang.html">
+              <span class="ar">일산·고양</span>
+              <span class="as">일산동구·일산서구·덕양구 — 장항동·풍동·식사동·탄현동·화정동</span>
+              <span class="an">사례 2건 →</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://isumclean.github.io/areas/paju.html">
+              <span class="ar">파주</span>
+              <span class="as">운정신도시·금촌·교하 — 신축 아파트 공사 분진 청소</span>
+              <span class="an">사례 1건 →</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://isumclean.github.io/areas/seoul.html">
+              <span class="ar">서울</span>
+              <span class="as">강서 마곡·금천·관악 신림동·은평·송파 삼전동 — 입주·사이청소</span>
+              <span class="an">사례 5건 →</span>
+            </a>
+          </li>
+        </ul>
+        <a class="case-more" href="https://isumclean.github.io/areas/">
+          지역별 안내 전체 보기
+          <span>3 AREAS →</span>
+        </a>
+      </div>
     </div>
   </section>
 

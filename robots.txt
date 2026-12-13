@@ -23,4 +23,4 @@ Allow: /
 User-agent: Googlebot
 Allow: /
 
-Sitemap: https://isumclean.github.io/sitemap.xml
+Sitemap: https://isumclean.kr/sitemap.xml

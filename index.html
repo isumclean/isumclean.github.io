@@ -724,6 +724,69 @@
     .area-list .as{font-size:13px}
   }
 
+  /* ---------- reviews (네이버 플레이스 실제 후기) ---------- */
+  .reviews-sec{background:var(--ink-2);color:var(--t-d);position:relative;overflow:hidden}
+  .reviews-sec::before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:
+      radial-gradient(58% 42% at 88% 0%,rgba(194,155,87,.13),transparent 72%),
+      radial-gradient(46% 36% at 0% 100%,rgba(194,155,87,.06),transparent 70%);
+  }
+  .reviews-sec .wrap{position:relative;z-index:1}
+  .reviews-sec .sec-no{color:var(--gold)}
+  .reviews-sec h2{color:#F7F3EA}
+  .reviews-sec .sec-lead{color:var(--t-dm)}
+
+  .rv-top{
+    margin-top:clamp(24px,4.2vw,34px);
+    display:grid;gap:18px;padding:20px 18px;
+    background:rgba(255,255,255,.035);
+    border:1px solid rgba(194,155,87,.26);border-left:3px solid var(--gold);border-radius:2px;
+    box-shadow:0 22px 44px -40px #000;
+  }
+  .rv-score{display:flex;align-items:center;gap:13px}
+  .rv-score-num{
+    font-family:var(--mono);font-size:34px;font-weight:600;line-height:1;letter-spacing:-.01em;
+    color:var(--gold-lt);
+  }
+  .rv-score-col{display:grid;gap:5px;min-width:0}
+  .rv-stars{display:block;font-size:12.5px;letter-spacing:.16em;line-height:1;color:var(--gold)}
+  .rv-score-sub{font-size:12.2px;line-height:1.5;color:var(--t-dm);word-break:keep-all}
+  .rv-counts{
+    display:flex;flex-wrap:wrap;gap:5px 18px;padding-top:14px;
+    border-top:1px solid rgba(194,155,87,.18);
+    font-size:12.6px;line-height:1.6;color:var(--t-dm);
+  }
+  .rv-counts span{white-space:nowrap}
+  .rv-counts b{font-weight:600;color:#EFE8DA}
+  .rv-actions{display:grid;gap:8px}
+  .rv-actions .btn{min-height:50px;padding:0 18px;font-size:14.5px;text-align:center}
+
+  .rv-list{margin:clamp(22px,4vw,32px) 0 0;padding:0;list-style:none;display:grid;gap:10px}
+  .rv{
+    display:grid;align-content:start;gap:12px;padding:18px 17px 16px;
+    background:rgba(255,255,255,.028);
+    border:1px solid rgba(194,155,87,.18);border-radius:2px;
+    transition:border-color .22s ease,transform .22s ease;
+  }
+  .rv:hover{border-color:rgba(194,155,87,.42);transform:translateY(-2px)}
+  .rv-quote{margin:0;position:relative;padding-left:19px}
+  .rv-quote::before{
+    content:"\201C";position:absolute;left:0;top:-3px;
+    font-family:Georgia,"Times New Roman",serif;font-size:26px;line-height:1;color:var(--gold);opacity:.6;
+  }
+  .rv-quote p{font-size:14.2px;line-height:1.82;color:#E9E2D5;word-break:keep-all}
+  .rv-foot{display:grid;gap:4px;padding-top:11px;border-top:1px solid rgba(194,155,87,.14)}
+  .rv-who{display:inline-flex;align-items:center;gap:8px;font-size:12.6px;font-weight:600;letter-spacing:-.01em;color:#F1EADD}
+  .rv-stars--sm{display:inline-block;font-size:10px;letter-spacing:.10em}
+  .rv-when{font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;color:var(--gold)}
+  .rv-src{font-size:11px;line-height:1.5;color:#938C81}
+  .rv-note{
+    margin-top:16px;max-width:52em;
+    font-size:11.8px;line-height:1.74;color:#8F897E;word-break:keep-all;
+  }
+  .rv-note a{color:var(--gold-lt);border-bottom:1px solid rgba(227,200,148,.3)}
+
   /* ---------- closing ---------- */
   .closing{background:var(--ink);color:var(--t-d);text-align:left;position:relative;overflow:hidden}
   .closing::before{
@@ -824,6 +887,11 @@
     .case-list{grid-template-columns:1fr 1fr}
     .case-name{font-size:16.5px}
     .case-sum{font-size:13.8px;-webkit-line-clamp:3}
+    .rv-top{grid-template-columns:auto auto minmax(0,1fr);align-items:center;gap:24px;padding:24px 26px}
+    .rv-counts{flex-direction:column;gap:2px;padding-top:0;padding-left:22px;border-top:0;border-left:1px solid rgba(194,155,87,.18)}
+    .rv-actions{grid-auto-flow:column;grid-auto-columns:max-content;justify-content:end}
+    .rv-list{grid-template-columns:1fr 1fr}
+    .rv-quote p{font-size:14.4px}
   }
   @media (min-width:900px){
     .hero{padding-top:calc(104px + env(safe-area-inset-top));padding-bottom:clamp(64px,7vw,96px)}
@@ -1455,11 +1523,94 @@
     </div>
   </section>
 
-  <!-- ===== 06 faq ===== -->
+  <!-- ===== 06 reviews (네이버 플레이스 실제 후기) ===== -->
+  <section class="sec reviews-sec" id="reviews">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="sec-no">06 / REVIEWS</p>
+        <h2>실제 고객 후기</h2>
+        <p class="sec-lead">네이버 플레이스에 공개된 방문자 리뷰 가운데 내용이 충실한 후기를 골라 원문 그대로 옮겼습니다. 작성일과 청소 항목, 네이버에 표시된 작성자 아이디를 함께 적었습니다.</p>
+      </div>
+
+      <div class="rv-top reveal">
+        <div class="rv-score">
+          <p class="rv-score-num">5.0</p>
+          <div class="rv-score-col">
+            <span class="rv-stars" aria-hidden="true">★★★★★</span>
+            <p class="rv-score-sub">네이버 플레이스 방문자 리뷰 37건 평균 별점</p>
+          </div>
+        </div>
+        <div class="rv-counts">
+          <span><b>방문자 리뷰</b> 37건</span>
+          <span><b>블로그 리뷰</b> 11건</span>
+          <span><b>합계</b> 48건</span>
+        </div>
+        <div class="rv-actions">
+          <a class="btn btn--gold" href="https://m.place.naver.com/place/2043505256/review/visitor" target="_blank" rel="noopener">네이버 플레이스 리뷰 전체 보기</a>
+          <a class="btn btn--ghost" href="https://g.page/r/CU3ovTu_0kLbEAI" target="_blank" rel="noopener">구글 리뷰 남기기 · 보기</a>
+        </div>
+      </div>
+
+      <ul class="rv-list">
+        <li class="rv reveal">
+          <blockquote class="rv-quote"><p>일산서구에 있어서 찾아가기 정말 편했어요. 청소가 필요했는데 접근성이 좋아서 부담이 없었어요. 서비스 진행이 깔끔하고 빠르게 마무리됐어요. 결과물을 보니 만족스러워요. 다음에도 청소는 이곳에 맡길 거예요!</p></blockquote>
+          <div class="rv-foot">
+            <span class="rv-who">rh****<span class="rv-stars rv-stars--sm" aria-hidden="true">★★★★★</span></span>
+            <span class="rv-when">2026.11.13 · 주방청소</span>
+            <span class="rv-src">네이버 플레이스 방문자 리뷰</span>
+          </div>
+        </li>
+        <li class="rv reveal">
+          <blockquote class="rv-quote"><p>정찰제라 처음부터 끝까지 마음이 편했어요. 안내가 투명해서 믿고 맡길 수 있었고, 서비스 품질도 꼼꼼하게 챙겨주셔서 만족스러웠답니다. 직원분들도 친절하게 설명해 주셔서 부담 없이 이용했어요. 다음에도 편하게 또 찾고 싶네요.</p></blockquote>
+          <div class="rv-foot">
+            <span class="rv-who">ama****<span class="rv-stars rv-stars--sm" aria-hidden="true">★★★★★</span></span>
+            <span class="rv-when">2026.11.12 · 입주청소</span>
+            <span class="rv-src">네이버 플레이스 방문자 리뷰</span>
+          </div>
+        </li>
+        <li class="rv reveal">
+          <blockquote class="rv-quote"><p>청소 맡겼는데 와, 진짜 놀랐어요. 평소에 손 안 가던 구석구석까지 싹 닦여 있더라고요. 눈에 안 보이던 곳까지 챙겨주셔서 집이 완전 새것처럼 반짝여요. 들어서자마자 공기부터 달라서 기분이 확 좋아졌어요. 꼼꼼함이 이 정도일 줄은 몰랐네요. 다음에도 꼭 부탁드릴 거예요!</p></blockquote>
+          <div class="rv-foot">
+            <span class="rv-who">go****<span class="rv-stars rv-stars--sm" aria-hidden="true">★★★★★</span></span>
+            <span class="rv-when">2026.11.12 · 카펫청소</span>
+            <span class="rv-src">네이버 플레이스 방문자 리뷰</span>
+          </div>
+        </li>
+        <li class="rv reveal">
+          <blockquote class="rv-quote"><p>구석구석까지 꼼꼼하게 청소해 주셔서 공간이 정말 깨끗해졌습니다. 손길이 닿기 어려운 곳까지 신경 써 주신 점이 인상적이었고, 결과에 매우 만족합니다. 다음에도 필요할 때 같은 서비스를 다시 이용할 생각이고, 주변에도 자신 있게 추천드리고 싶습니다.</p></blockquote>
+          <div class="rv-foot">
+            <span class="rv-who">wel****<span class="rv-stars rv-stars--sm" aria-hidden="true">★★★★★</span></span>
+            <span class="rv-when">2026.11.11 · 상가청소</span>
+            <span class="rv-src">네이버 플레이스 방문자 리뷰</span>
+          </div>
+        </li>
+        <li class="rv reveal">
+          <blockquote class="rv-quote"><p>상담 과정이 간편해서 예약까지 금방 끝났어요. 바쁜 일정에도 부담 없이 잡을 수 있었습니다. 설명도 차분하게 들을 수 있었고요. 청소 맡기기 전 걱정이 한결 줄었어요.</p></blockquote>
+          <div class="rv-foot">
+            <span class="rv-who">fkql****<span class="rv-stars rv-stars--sm" aria-hidden="true">★★★★★</span></span>
+            <span class="rv-when">2026.11.09 · 베란다청소</span>
+            <span class="rv-src">네이버 플레이스 방문자 리뷰</span>
+          </div>
+        </li>
+        <li class="rv reveal">
+          <blockquote class="rv-quote"><p>구석구석 생각 못 한 곳까지 꼼꼼하게 손길이 닿아서 공간이 한결 말끔해졌어요. 청소 서비스가 이렇게 세심할 수 있다는 점이 인상 깊고 환경이 정말 깨끗하게 마무리되어 만족스럽습니다.</p></blockquote>
+          <div class="rv-foot">
+            <span class="rv-who">dlt****<span class="rv-stars rv-stars--sm" aria-hidden="true">★★★★★</span></span>
+            <span class="rv-when">2026.11.09 · 에어컨청소</span>
+            <span class="rv-src">네이버 플레이스 방문자 리뷰</span>
+          </div>
+        </li>
+      </ul>
+
+      <p class="rv-note reveal">위 후기는 2026년 11월에 작성된 네이버 플레이스 방문자 리뷰(영수증 인증) 원문이며, 2026.12.15 기준으로 확인한 내용입니다. 작성자 표기는 네이버에 보이는 아이디 그대로입니다. <a href="https://m.place.naver.com/place/2043505256/review/visitor" target="_blank" rel="noopener">리뷰 전체 보기</a></p>
+    </div>
+  </section>
+
+  <!-- ===== 07 faq ===== -->
   <section class="sec sec--paper" id="faq">
     <div class="wrap">
       <div class="sec-head reveal">
-        <p class="sec-no">06 / FAQ</p>
+        <p class="sec-no">07 / FAQ</p>
         <h2>자주 묻는 질문</h2>
         <p class="sec-lead">상담 전에 가장 많이 물으시는 여섯 가지입니다.</p>
       </div>
@@ -1537,7 +1688,7 @@
   <!-- ===== 06 channels ===== -->
   <section class="sec channels" id="channels">
     <div class="wrap">
-      <p class="sec-no reveal">07 / CHANNELS</p>
+      <p class="sec-no reveal">08 / CHANNELS</p>
       <h2 class="reveal">아이숨클린 공식 채널</h2>
       <p class="ch-lead reveal">현장 사진과 후기는 채널마다 조금씩 다르게 올라갑니다. 아래 다섯 곳이 아이숨클린이 직접 운영하는 공식 채널입니다.</p>
 
@@ -1601,7 +1752,7 @@
   <!-- ===== 07 closing ===== -->
   <section class="sec closing" id="contact">
     <div class="wrap">
-      <p class="sec-no reveal">08 / CONTACT</p>
+      <p class="sec-no reveal">09 / CONTACT</p>
       <h2 class="reveal">상담 및 예약</h2>
       <p class="reveal">서울·경기 전역에서 진행합니다. 지역과 방 구조만 알려 주시면 금액은 바로 나옵니다.</p>
 

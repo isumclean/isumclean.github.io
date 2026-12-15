@@ -314,6 +314,8 @@
     box-shadow:0 10px 26px -16px rgba(194,155,87,.9)}
   .btn--gold span{font-family:var(--mono);font-weight:600}
   .btn--ghost{border:1px solid rgba(227,200,148,.48);color:var(--gold-lt)}
+  .btn--kakao{border:1px solid rgba(227,200,148,.55);background:rgba(227,200,148,.12);color:var(--gold-lt)}
+  .btn--kakao-lt{border:1px solid rgba(140,106,46,.42);background:rgba(194,155,87,.10);color:var(--gold-dp)}
   .btn--dark{background:var(--ink);color:#F4EFE5}
 
   /* faq */
@@ -350,7 +352,7 @@
 
   /* dock */
   .dock{position:fixed;left:0;right:0;bottom:0;z-index:70;display:grid;
-    grid-template-columns:1.2fr .85fr .85fr;gap:7px;
+    grid-template-columns:1.1fr .8fr .8fr .85fr;gap:6px;
     padding:9px 10px calc(9px + env(safe-area-inset-bottom));
     background:rgba(11,11,14,.94);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
     border-top:1px solid rgba(194,155,87,.26)}
@@ -361,6 +363,7 @@
   .dock .primary{background:linear-gradient(180deg,#E7CFA0,#C8A25E 55%,#B58F4B);color:#141210;gap:2px}
   .dock .primary small{font-family:var(--mono);font-size:9.5px;letter-spacing:.04em;opacity:.72;font-weight:500}
   .dock .ghost{border:1px solid rgba(227,200,148,.34);color:var(--gold-lt)}
+  .dock .kakao{border:1px solid rgba(227,200,148,.55);background:rgba(227,200,148,.14);color:var(--gold-lt)}
 
   @media (min-width:760px){
     .gallery{grid-template-columns:1fr 1fr}
@@ -374,7 +377,7 @@
   @media (min-width:900px){
     .dock{left:50%;right:auto;transform:translateX(-50%);width:min(760px,calc(100% - 40px));
       bottom:18px;border:1px solid rgba(194,155,87,.24);border-radius:3px;padding:8px;
-      grid-template-columns:1.35fr 1fr 1fr;box-shadow:0 20px 50px -30px rgba(0,0,0,.9)}
+      grid-template-columns:1.25fr 1fr 1fr 1fr;box-shadow:0 20px 50px -30px rgba(0,0,0,.9)}
     body{padding-bottom:calc(var(--dock) + 46px)}
   }
   @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -509,6 +512,7 @@
       <div class="cta">
         <a class="btn btn--gold" href="tel:01030189441"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.4 3.6h2.3l1.5 3.8-1.9 1.3a11.3 11.3 0 0 0 5.3 5.3l1.3-1.9 3.8 1.5v2.3c0 1-.8 1.8-1.8 1.8A15.8 15.8 0 0 1 4.6 5.4c0-1 .8-1.8 1.8-1.8Z"/></svg> 전화 상담 <span>010-3018-9441</span></a>
         <a class="btn btn--ghost" href="sms:01030189441"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v11H9.3L4.6 20v-3.5H4z"/></svg> 문자로 문의</a>
+        <a class="btn btn--kakao" href="https://qr.kakao.com/talk/2yJcOZkTaX_BxhGBIvm._l5K7tE-" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.3c-4.6 0-8.3 3-8.3 6.8 0 2.3 1.4 4.4 3.6 5.6l-.9 3.4 3.7-2.3c.6.1 1.2.2 1.9.2 4.6 0 8.3-3.1 8.3-6.9S16.6 4.3 12 4.3Z"/></svg> 카카오톡 상담</a>
       </div>
     </div>
   </section>
@@ -571,6 +575,10 @@
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.4 3.6h2.3l1.5 3.8-1.9 1.3a11.3 11.3 0 0 0 5.3 5.3l1.3-1.9 3.8 1.5v2.3c0 1-.8 1.8-1.8 1.8A15.8 15.8 0 0 1 4.6 5.4c0-1 .8-1.8 1.8-1.8Z"/></svg>
     전화 상담
     <small>010-3018-9441</small>
+  </a>
+  <a class="kakao" href="https://qr.kakao.com/talk/2yJcOZkTaX_BxhGBIvm._l5K7tE-" target="_blank" rel="noopener" aria-label="카카오톡으로 상담하기">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.3c-4.6 0-8.3 3-8.3 6.8 0 2.3 1.4 4.4 3.6 5.6l-.9 3.4 3.7-2.3c.6.1 1.2.2 1.9.2 4.6 0 8.3-3.1 8.3-6.9S16.6 4.3 12 4.3Z"/></svg>
+    카톡 상담
   </a>
   <a class="ghost" href="sms:01030189441">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v11H9.3L4.6 20v-3.5H4z"/></svg>

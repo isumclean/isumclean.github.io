@@ -349,6 +349,15 @@
   .btn--dark{background:var(--ink);color:#F4EFE5}
   .btn--dark:hover{filter:brightness(1.15)}
   .btn--outline-light{border:1px solid rgba(242,237,227,.28);color:var(--t-d)}
+  .btn--kakao{border:1px solid rgba(227,200,148,.55);background:rgba(227,200,148,.12);color:var(--gold-lt)}
+  .btn--kakao:hover{filter:brightness(1.08)}
+  .btn--kakao-lt{border:1px solid rgba(140,106,46,.42);background:rgba(194,155,87,.10);color:var(--gold-dp)}
+  .hero-kakao{
+    display:inline-flex;align-items:center;gap:8px;margin-top:15px;
+    font-size:13.8px;font-weight:600;color:var(--gold-dp);
+    border-bottom:1px solid rgba(140,106,46,.32);padding-bottom:2px;word-break:keep-all;
+  }
+  .hero-kakao svg{width:15px;height:15px;flex:none}
 
   .hero + .sec--dark{border-top:1px solid rgba(194,155,87,.14)}
 
@@ -811,7 +820,7 @@
   /* ---------- dock ---------- */
   .dock{
     position:fixed;left:0;right:0;bottom:0;z-index:70;
-    display:grid;grid-template-columns:1.2fr .9fr .9fr;gap:7px;
+    display:grid;grid-template-columns:1.15fr .8fr .8fr .85fr;gap:6px;
     padding:9px 10px calc(9px + env(safe-area-inset-bottom));
     background:rgba(11,11,14,.94);
     -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
@@ -831,6 +840,8 @@
   }
   .dock .primary small{font-family:var(--mono);font-size:9.5px;letter-spacing:.04em;opacity:.72;font-weight:500}
   .dock .ghost{border:1px solid rgba(227,200,148,.34);color:var(--gold-lt)}
+  .dock .kakao{border:1px solid rgba(227,200,148,.55);background:rgba(227,200,148,.14);color:var(--gold-lt)}
+  .dock .kakao svg{color:var(--gold-lt)}
 
   /* ---------- sms fallback toast ---------- */
   .toast{
@@ -903,7 +914,7 @@
       left:50%;right:auto;transform:translateX(-50%);
       width:min(760px,calc(100% - 40px));
       bottom:18px;border:1px solid rgba(194,155,87,.24);border-radius:3px;
-      padding:8px;grid-template-columns:1.35fr 1fr 1fr;
+      padding:8px;grid-template-columns:1.25fr 1fr 1fr 1fr;
       box-shadow:0 20px 50px -30px rgba(0,0,0,.9);
     }
     .sheet-body{padding:24px 24px 8px}
@@ -914,7 +925,7 @@
     body{padding-bottom:calc(var(--dock) + 46px)}
   }
   @media (min-width:1000px){
-    .ch-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+    .ch-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
     .ch-card{position:relative;flex-direction:column;align-items:flex-start;gap:12px;padding:20px 16px 18px}
     .ch-ico{width:42px;height:42px}
     .ch-txt{gap:3px}
@@ -975,6 +986,11 @@
               문자로 문의
             </a>
           </div>
+
+          <a class="hero-kakao" href="https://qr.kakao.com/talk/2yJcOZkTaX_BxhGBIvm._l5K7tE-" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.3c-4.6 0-8.3 3-8.3 6.8 0 2.3 1.4 4.4 3.6 5.6l-.9 3.4 3.7-2.3c.6.1 1.2.2 1.9.2 4.6 0 8.3-3.1 8.3-6.9S16.6 4.3 12 4.3Z"/></svg>
+            카카오톡으로 상담하기
+          </a>
         </div>
 
         <figure class="hero-photo">
@@ -1690,9 +1706,19 @@
     <div class="wrap">
       <p class="sec-no reveal">08 / CHANNELS</p>
       <h2 class="reveal">아이숨클린 공식 채널</h2>
-      <p class="ch-lead reveal">현장 사진과 후기는 채널마다 조금씩 다르게 올라갑니다. 아래 다섯 곳이 아이숨클린이 직접 운영하는 공식 채널입니다.</p>
+      <p class="ch-lead reveal">현장 사진과 후기는 채널마다 조금씩 다르게 올라갑니다. 맨 위 카카오톡에서는 바로 상담하실 수 있고, 이어지는 다섯 곳이 아이숨클린이 직접 운영하는 공식 채널입니다.</p>
 
       <ul class="ch-grid">
+        <li class="reveal">
+          <a class="ch-card" href="https://qr.kakao.com/talk/2yJcOZkTaX_BxhGBIvm._l5K7tE-" target="_blank" rel="noopener" aria-label="아이숨클린 카카오톡 상담 새 창에서 열기">
+            <span class="ch-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.3c-4.6 0-8.3 3-8.3 6.8 0 2.3 1.4 4.4 3.6 5.6l-.9 3.4 3.7-2.3c.6.1 1.2.2 1.9.2 4.6 0 8.3-3.1 8.3-6.9S16.6 4.3 12 4.3Z"/></svg></span>
+            <span class="ch-txt">
+              <span class="ch-name">카카오톡 상담</span>
+              <span class="ch-handle">청소천재 i-sum</span>
+            </span>
+            <span class="ch-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M9.5 7H17v7.5"/></svg></span>
+          </a>
+        </li>
         <li class="reveal">
           <a class="ch-card" href="https://www.instagram.com/i_sum_clean/" target="_blank" rel="noopener" aria-label="아이숨클린 인스타그램 새 창에서 열기">
             <span class="ch-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.6" y="3.6" width="16.8" height="16.8" rx="5"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.2" cy="6.8" r=".95" fill="currentColor" stroke="none"/></svg></span>
@@ -1745,7 +1771,7 @@
         </li>
       </ul>
 
-      <p class="ch-foot reveal"><b>모든 채널 상담은 같은 번호로 받습니다.</b> <a href="tel:01030189441">010-3018-9441</a></p>
+      <p class="ch-foot reveal"><b>모든 채널 상담은 같은 번호로 받습니다.</b> <a href="tel:01030189441">010-3018-9441</a> · <a href="https://qr.kakao.com/talk/2yJcOZkTaX_BxhGBIvm._l5K7tE-" target="_blank" rel="noopener">카카오톡 상담</a></p>
     </div>
   </section>
 
@@ -1762,6 +1788,10 @@
           전화 상담 <span>010-3018-9441</span>
         </a>
         <a class="btn btn--outline-light" href="sms:01030189441">문자로 문의</a>
+        <a class="btn btn--kakao" href="https://qr.kakao.com/talk/2yJcOZkTaX_BxhGBIvm._l5K7tE-" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.3c-4.6 0-8.3 3-8.3 6.8 0 2.3 1.4 4.4 3.6 5.6l-.9 3.4 3.7-2.3c.6.1 1.2.2 1.9.2 4.6 0 8.3-3.1 8.3-6.9S16.6 4.3 12 4.3Z"/></svg>
+          카카오톡 상담
+        </a>
       </div>
 
       <div class="biz">
@@ -1777,6 +1807,7 @@
           <div><dt>인스타</dt><dd><a href="https://www.instagram.com/i_sum_clean/" target="_blank" rel="noopener">@i_sum_clean</a> · <a href="https://www.threads.com/@i_sum_clean" target="_blank" rel="noopener">스레드</a></dd></div>
           <div><dt>플레이스</dt><dd><a href="https://m.place.naver.com/place/2043505256" target="_blank" rel="noopener">네이버 플레이스</a> · 리뷰·예약</dd></div>
           <div><dt>당근</dt><dd><a href="https://www.daangn.com/kr/local-profile/vdnc4v7cd1w7/" target="_blank" rel="noopener">당근 비즈프로필</a></dd></div>
+          <div><dt>카톡</dt><dd><a href="https://qr.kakao.com/talk/2yJcOZkTaX_BxhGBIvm._l5K7tE-" target="_blank" rel="noopener">카카오톡 상담</a> · 청소천재 i-sum</dd></div>
         </dl>
         <p class="copyright">© 2026 I-SUM CLEAN</p>
       </div>
@@ -1791,6 +1822,10 @@
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.4 3.6h2.3l1.5 3.8-1.9 1.3a11.3 11.3 0 0 0 5.3 5.3l1.3-1.9 3.8 1.5v2.3c0 1-.8 1.8-1.8 1.8A15.8 15.8 0 0 1 4.6 5.4c0-1 .8-1.8 1.8-1.8Z"/></svg>
     전화 상담
     <small>010-3018-9441</small>
+  </a>
+  <a class="kakao" href="https://qr.kakao.com/talk/2yJcOZkTaX_BxhGBIvm._l5K7tE-" target="_blank" rel="noopener" aria-label="카카오톡으로 상담하기">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.3c-4.6 0-8.3 3-8.3 6.8 0 2.3 1.4 4.4 3.6 5.6l-.9 3.4 3.7-2.3c.6.1 1.2.2 1.9.2 4.6 0 8.3-3.1 8.3-6.9S16.6 4.3 12 4.3Z"/></svg>
+    카톡 상담
   </a>
   <a class="ghost" href="sms:01030189441">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v11H9.3L4.6 20v-3.5H4z"/></svg>

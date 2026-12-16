@@ -828,6 +828,12 @@
   .rv-counts b{font-weight:600;color:#EFE8DA}
   .rv-actions{display:grid;gap:8px}
   .rv-actions .btn{min-height:50px;padding:0 18px;font-size:14.5px;text-align:center}
+  .rv-google-note{
+    grid-column:1/-1;margin:-6px 0 0;padding:0 2px;
+    font-size:11.4px;line-height:1.6;color:#A8A195;
+    word-break:keep-all;overflow-wrap:anywhere;
+  }
+  .rv-google-note b{font-weight:600;color:var(--gold)}
 
   .rv-list{margin:clamp(22px,4vw,32px) 0 0;padding:0;list-style:none;display:grid;gap:10px}
   .rv{
@@ -956,6 +962,7 @@
     .rv-top{grid-template-columns:auto auto minmax(0,1fr);align-items:center;gap:24px;padding:24px 26px}
     .rv-counts{flex-direction:column;gap:2px;padding-top:0;padding-left:22px;border-top:0;border-left:1px solid rgba(194,155,87,.18)}
     .rv-actions{grid-auto-flow:column;grid-auto-columns:max-content;justify-content:end}
+    .rv-google-note{margin-top:-12px;text-align:right}
     .rv-list{grid-template-columns:1fr 1fr}
     .rv-quote p{font-size:14.4px}
   }
@@ -1130,6 +1137,7 @@
     .rv-top{margin-top:18px;padding:15px 14px;gap:12px}
     .rv-score-num{font-size:30px}
     .rv-actions .btn{min-height:46px}
+    .rv-google-note{margin-top:-4px;font-size:11px;text-align:left}
     .rv-list{margin-top:16px}
     .rv>li,.rv-list>li{flex:0 0 85%}
     .rv{padding:15px 14px 13px;gap:10px}
@@ -1940,8 +1948,9 @@
         </div>
         <div class="rv-actions">
           <a class="btn btn--gold" href="https://m.place.naver.com/place/2043505256/review/visitor" target="_blank" rel="noopener">네이버 플레이스 리뷰 전체 보기</a>
-          <a class="btn btn--ghost" href="https://www.google.com/maps/place/%EC%95%84%EC%9D%B4%EC%88%A8%ED%81%B4%EB%A6%B0/data=!3m1!4b1!4m4!3m3!1s0x638cab9ab8a7fccb:0xdb42d2bf3bbde84d!16s%2Fg%2F11_0_mzlsz" target="_blank" rel="noopener">구글 리뷰 남기기 · 보기</a>
+          <a class="btn btn--ghost" href="https://g.page/r/CU3ovTu_0kLbEAI/review" target="_blank" rel="noopener">구글 리뷰 남기기 · 보기</a>
         </div>
+        <p class="rv-google-note">※ 폰에서 '게시' 버튼이 안 보이면 오른쪽 위 <b>⋮</b> → <b>'다른 브라우저로 열기'</b> 또는 <b>'데스크톱 사이트'</b>를 눌러 주세요.</p>
       </div>
 
       <ul class="rv-list">

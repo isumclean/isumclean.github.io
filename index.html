@@ -180,6 +180,8 @@
     --dock:78px;
     --pad:clamp(20px,5.2vw,44px);
     --max:1120px;
+    --top-h:calc(46px + env(safe-area-inset-top));
+    --quick-h:52px;
     --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
     color-scheme: light;
   }
@@ -205,7 +207,7 @@
   ::selection{background:rgba(194,155,87,.35)}
 
   .wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
-  [id]{scroll-margin-top:84px}
+  [id]{scroll-margin-top:calc(var(--top-h) + var(--quick-h) + 10px)}
   .sec{padding:clamp(58px,9vw,104px) 0;position:relative}
   .sec--dark{background:var(--ink);color:var(--t-d)}
   .sec--ivory{background:var(--ivory)}
@@ -235,10 +237,49 @@
     padding-bottom:2px;
   }
 
+  /* ---------- sticky quick menu ---------- */
+  .quickbar{
+    position:sticky;top:var(--top-h);z-index:55;
+    margin-top:var(--top-h);
+    background:linear-gradient(180deg,rgba(15,15,18,.95),rgba(15,15,18,.88));
+    -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+    border-bottom:1px solid rgba(194,155,87,.22);
+    box-shadow:0 12px 24px -20px rgba(0,0,0,.9);
+  }
+  .quickbar-track{
+    display:flex;align-items:center;gap:6px;
+    max-width:var(--max);margin:0 auto;
+    padding:8px var(--pad) 9px;
+    overflow-x:auto;overflow-y:hidden;white-space:nowrap;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:none;-ms-overflow-style:none;
+    scroll-padding-left:var(--pad);
+  }
+  .quickbar-track::-webkit-scrollbar{display:none}
+  .quickbar a{
+    flex:none;display:inline-flex;align-items:center;gap:6px;
+    min-height:36px;padding:0 13px;border-radius:999px;
+    border:1px solid rgba(194,155,87,.30);
+    background:rgba(255,255,255,.035);
+    font-size:12.8px;font-weight:600;letter-spacing:-.01em;color:#E8E1D3;
+    transition:border-color .18s ease,background-color .18s ease,color .18s ease;
+  }
+  .quickbar a::before{
+    content:"";width:4px;height:4px;border-radius:50%;background:var(--gold);flex:none;opacity:.85;
+  }
+  .quickbar a:hover{border-color:var(--gold);color:var(--gold-lt)}
+  .quickbar a.is-active{
+    border-color:var(--gold);background:rgba(194,155,87,.18);color:var(--gold-lt);
+  }
+  .quickbar a.q-kakao{
+    border-color:rgba(227,200,148,.55);background:rgba(227,200,148,.14);color:var(--gold-lt);
+  }
+  .quickbar a.q-kakao::before{background:var(--gold-lt)}
+
   /* ---------- hero ---------- */
   .hero{
     position:relative;background:var(--ink);color:var(--t-d);
-    padding:calc(74px + env(safe-area-inset-top)) 0 clamp(38px,7vw,72px);
+    padding:22px 0 clamp(32px,6vw,64px);
     overflow:hidden;
   }
   .hero::before{
@@ -544,21 +585,34 @@
   /* ---------- included ---------- */
   .inc-grid{display:grid;gap:0;margin-top:clamp(26px,4.6vw,40px);border-top:1px solid var(--line-l)}
   .inc{
-    display:grid;grid-template-columns:34px minmax(0,1fr);
-    grid-template-areas:"n t" "n d";
-    align-content:start;
-    gap:0 12px;padding:24px 0;border-bottom:1px solid var(--line-l);
+    display:block;
+    padding:0;border-bottom:1px solid var(--line-l);
   }
+  .inc-head{
+    display:grid;grid-template-columns:34px minmax(0,1fr) 16px;align-items:start;
+    gap:0 12px;padding:18px 0;
+    list-style:none;cursor:pointer;
+  }
+  .inc-head::-webkit-details-marker{display:none}
+  .inc-head::marker{content:""}
   .inc .n{
-    grid-area:n;margin:0;padding-top:3px;
+    margin:0;padding-top:3px;
     font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;color:var(--gold-dp);
   }
   .inc h3{
-    grid-area:t;font-size:16.5px;font-weight:650;line-height:1.42;
-    letter-spacing:-0.022em;word-break:keep-all;
+    font-size:16.5px;font-weight:650;line-height:1.42;
+    letter-spacing:-.022em;word-break:keep-all;
   }
+  .inc-sign{position:relative;width:14px;height:14px;margin-top:5px;justify-self:end}
+  .inc-sign::before,.inc-sign::after{
+    content:"";position:absolute;left:0;top:6.4px;width:14px;height:1.3px;
+    background:var(--gold-dp);transition:transform .25s ease;
+  }
+  .inc-sign::after{transform:rotate(90deg)}
+  .inc[open] .inc-sign::after{transform:rotate(0deg)}
+  .inc[open] .inc-sign::before,.inc[open] .inc-sign::after{background:var(--gold)}
   .inc-list{
-    grid-area:d;list-style:none;margin:9px 0 0;padding:0;
+    list-style:none;margin:-4px 0 0 46px;padding:0 0 18px;
     display:grid;gap:4px;
   }
   .inc-list li{
@@ -612,13 +666,16 @@
     font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:#E9E2D5;line-height:1.5;
   }
 
-  /* ---------- faq ---------- */
+  /* ---------- faq (native details/summary) ---------- */
   .faq{margin-top:clamp(26px,5vw,42px);border-top:1px solid var(--line-l)}
   .faq-item{border-bottom:1px solid var(--line-l)}
   .faq-q{
     width:100%;display:flex;align-items:flex-start;gap:14px;
-    padding:20px 0;text-align:left;line-height:1.55;
+    padding:20px 0;text-align:left;line-height:1.55;cursor:pointer;
+    list-style:none;
   }
+  .faq-q::-webkit-details-marker{display:none}
+  .faq-q::marker{content:""}
   .faq-q .n{font-family:var(--mono);font-size:11px;color:var(--gold-dp);padding-top:5px;letter-spacing:.06em}
   .faq-q .t{flex:1;font-size:15.8px;font-weight:600;letter-spacing:-0.02em}
   .faq-sign{position:relative;width:15px;height:15px;flex:none;margin-top:5px}
@@ -627,17 +684,15 @@
     transition:transform .3s ease,background-color .3s;
   }
   .faq-sign::after{transform:rotate(90deg)}
-  .faq-item.is-open .faq-sign::after{transform:rotate(0deg)}
-  .faq-item.is-open .faq-sign::before,.faq-item.is-open .faq-sign::after{background:var(--gold)}
-  .faq-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .38s cubic-bezier(.25,.8,.3,1)}
-  .faq-a>div{overflow:hidden;min-height:0}
+  .faq-item[open] .faq-sign::after{transform:rotate(0deg)}
+  .faq-item[open] .faq-sign::before,.faq-item[open] .faq-sign::after{background:var(--gold)}
+  .faq-a{display:block}
   .faq-a p{
     padding:0 0 22px 39px;font-size:14.2px;line-height:1.85;color:var(--t-lm);
   }
   .faq-a p b{color:var(--t-l);font-weight:600}
   .faq-a p a{color:var(--gold-dp);border-bottom:1px solid rgba(140,106,46,.35);padding-bottom:1px;white-space:nowrap}
   .faq-a p a:hover{border-bottom-color:var(--gold)}
-  .faq-item.is-open .faq-a{grid-template-rows:1fr}
 
   /* ---------- channels ---------- */
   .channels{background:var(--ivory);position:relative;overflow:hidden}
@@ -883,9 +938,6 @@
     .promise:nth-child(even){padding-left:34px}
     .verified{grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:28px;padding:26px 26px}
     .inc-grid{grid-template-columns:1fr 1fr;column-gap:0}
-    .inc{padding:28px 0;grid-template-columns:38px minmax(0,1fr);gap:0 14px}
-    .inc h3{font-size:17px}
-    .inc-list li{font-size:14.4px;line-height:1.78}
     .inc:nth-child(odd){padding-right:34px;border-right:1px solid var(--line-l)}
     .inc:nth-child(even){padding-left:34px}
     .inc:last-child{grid-column:1 / -1;padding-right:0;border-right:0}
@@ -908,7 +960,7 @@
     .rv-quote p{font-size:14.4px}
   }
   @media (min-width:900px){
-    .hero{padding-top:calc(104px + env(safe-area-inset-top));padding-bottom:clamp(64px,7vw,96px)}
+    .hero{padding-top:34px;padding-bottom:clamp(64px,7vw,96px)}
     .hero-grid{grid-template-columns:1.02fr .98fr;align-items:center;gap:56px}
     .hero-photo img{aspect-ratio:4/4.5;max-height:none;object-position:100% 50%}
     .hero-photo figcaption{left:22px;bottom:22px}
@@ -980,6 +1032,133 @@
     .ba-grid{grid-template-columns:1fr 1fr}
   }
 
+  /* desktop included checklist: always-open full list (above the mobile breakpoint) */
+  @media (min-width:769px){
+    .inc{padding:0}
+    .inc-head{grid-template-columns:38px minmax(0,1fr);gap:0 14px;padding:26px 0 0;pointer-events:none;cursor:default}
+    .inc-sign{display:none}
+    .inc h3{font-size:17px}
+    .inc-list{margin:-2px 0 0 52px;padding:0 0 26px}
+    .inc-list li{font-size:14.4px;line-height:1.78}
+  }
+
+  /* ---------- mobile compaction & swipe slides (<=768px) ---------- */
+  @media (max-width:768px){
+    .sec{padding:40px 0}
+    .sec-lead{font-size:14.4px;line-height:1.74;margin-top:10px}
+
+    .quickbar-track{padding:7px var(--pad) 8px}
+    .quickbar a{min-height:34px;padding:0 12px;font-size:12.4px}
+
+    .hero{padding-top:18px}
+    .hero-sig{margin-top:18px;padding-top:14px}
+    .hero-actions{margin-top:18px;gap:8px}
+    .hero-kakao{margin-top:12px}
+    .btn{min-height:50px}
+
+    .sheet-top{padding:13px 14px}
+    .sheet-body{padding:16px 14px 4px}
+    .field{margin-bottom:14px}
+    .field-label{margin-bottom:7px}
+    .quote{padding:16px 14px}
+    .sheet-note{margin-top:10px;font-size:12px}
+    .sheet-cta{padding:0 14px 14px}
+    .sheet-foot{padding:12px 14px}
+    .ptable th,.ptable td{padding:10px 4px}
+
+    .promises{margin-top:22px}
+    .promise{padding:15px 0;grid-template-columns:34px 1fr;gap:2px 12px}
+    .promise p{margin-top:4px;font-size:14px;line-height:1.7}
+    .verified{margin-top:20px;padding:16px 15px;gap:12px}
+    .verified h3{margin-top:7px}
+    .verified-text{font-size:13.6px;line-height:1.7}
+
+    .inc-grid{margin-top:20px}
+    .inc-head{padding:15px 0}
+    .inc-list{margin-top:-6px}
+    .inc-strip{margin-top:16px;padding:13px 14px;font-size:12.8px;line-height:1.75}
+    .appliance{margin-top:16px}
+    .appliance .txt{padding:18px 16px}
+    .appliance h3{margin-top:8px}
+    .appliance p{margin-top:8px;line-height:1.7}
+
+    /* horizontal snap slides: gallery, before/after, cases, reviews */
+    .gallery,.ba-grid,.case-list,.rv-list{
+      display:flex;flex-wrap:nowrap;align-items:stretch;
+      overflow-x:auto;overflow-y:hidden;
+      -webkit-overflow-scrolling:touch;
+      scroll-snap-type:x mandatory;
+      gap:10px;
+      margin-left:calc(var(--pad) * -1);
+      margin-right:calc(var(--pad) * -1);
+      padding:0 var(--pad) 10px;
+      scroll-padding-left:var(--pad);
+      scrollbar-width:none;-ms-overflow-style:none;
+    }
+    .gallery::-webkit-scrollbar,.ba-grid::-webkit-scrollbar,
+    .case-list::-webkit-scrollbar,.rv-list::-webkit-scrollbar{display:none}
+    .gallery figure,.ba-grid>li,.case-list>li,.rv-list>li{scroll-snap-align:start;min-width:0}
+
+    .gallery figure,.gallery figure.wide{flex:0 0 74%;grid-column:auto}
+    .gallery figure img,.gallery figure.wide img{aspect-ratio:3/4}
+
+    .ba-grid>li{flex:0 0 84%}
+    .ba-grid .ba-card{height:100%}
+    .ba-note{margin-top:12px;font-size:12px;line-height:1.7}
+
+    .case-list>li{flex:0 0 80%}
+    .case-list .case-card{height:100%}
+    .case-name{font-size:14.6px}
+    .case-more{margin-top:12px;padding:12px 14px}
+    .area-block{margin-top:22px;padding-top:18px}
+    .area-block .area-lead{margin-top:7px}
+    .area-list{margin-top:12px;gap:6px}
+    .area-list a{padding:11px 12px}
+    .area-list .ar{font-size:14px}
+    .area-list .as{font-size:11.8px}
+    .area-list{
+      display:flex;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;
+      -webkit-overflow-scrolling:touch;scroll-snap-type:x mandatory;gap:8px;
+      margin-left:calc(var(--pad) * -1);margin-right:calc(var(--pad) * -1);
+      padding:0 var(--pad) 10px;scroll-padding-left:var(--pad);
+      scrollbar-width:none;-ms-overflow-style:none;
+    }
+    .area-list::-webkit-scrollbar{display:none}
+    .area-list>li{flex:0 0 78%;scroll-snap-align:start;min-width:0;display:flex}
+    .area-list a{flex:1}
+
+    .rv-top{margin-top:18px;padding:15px 14px;gap:12px}
+    .rv-score-num{font-size:30px}
+    .rv-actions .btn{min-height:46px}
+    .rv-list{margin-top:16px}
+    .rv>li,.rv-list>li{flex:0 0 85%}
+    .rv{padding:15px 14px 13px;gap:10px}
+    .rv-note{margin-top:12px;font-size:11.2px}
+
+    .faq{margin-top:20px}
+    .faq-q{padding:15px 0}
+    .faq-q .t{font-size:15px}
+    .faq-a p{padding:0 0 16px 39px;font-size:13.8px;line-height:1.78}
+    .more-link{margin-top:16px;font-size:13px}
+
+    .ch-lead{margin-top:10px;font-size:14px}
+    .ch-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:16px}
+    .ch-card{padding:11px;gap:9px}
+    .ch-ico{width:30px;height:30px}
+    .ch-ico svg{width:14px;height:14px}
+    .ch-name{font-size:13px}
+    .ch-handle{font-size:10px}
+    .ch-arrow{display:none}
+    .ch-foot{margin-top:12px;font-size:12px}
+
+    .closing .btn-row{margin-top:20px;gap:8px}
+    .closing p{margin-top:12px;font-size:14px}
+    .biz{margin-top:28px;padding-top:16px}
+    .biz dl{gap:6px;font-size:12px}
+    .biz dl div{grid-template-columns:62px 1fr;gap:8px}
+    .copyright{margin-top:14px}
+  }
+
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     .reveal{opacity:1;transform:none;transition:none}
@@ -1002,6 +1181,19 @@
     <a class="tel" href="tel:01030189441">010-3018-9441</a>
   </div>
 </header>
+
+<!-- ===== sticky quick menu ===== -->
+<nav class="quickbar" aria-label="빠른 메뉴">
+  <div class="quickbar-track">
+    <a href="#price">요금표</a>
+    <a href="https://isumclean.kr/guide/">청소가이드</a>
+    <a href="#before-after">전후사진</a>
+    <a href="#reviews">실제후기</a>
+    <a href="#cases">시공사례</a>
+    <a href="#faq">자주묻는질문</a>
+    <a class="q-kakao" href="https://qr.kakao.com/talk/2yJcOZkTaX_BxhGBIvm._l5K7tE-" target="_blank" rel="noopener">카톡상담</a>
+  </div>
+</nav>
 
 <main id="top">
 
@@ -1195,66 +1387,81 @@
       </div>
 
       <div class="inc-grid">
-        <article class="inc reveal">
-          <p class="n">01</p>
-          <h3>거실 및 방</h3>
-          <ul class="inc-list">
-            <li>천장 및 벽면 먼지 제거</li>
-            <li>천장 몰딩 및 걸레받이 청소</li>
-            <li>조명 및 스위치, 콘센트 외부</li>
-            <li>문, 문틀 및 손잡이</li>
-            <li>붙박이장 및 수납장 내부·외부</li>
-            <li>바닥 및 바닥 모서리 청소</li>
-          </ul>
-        </article>
-        <article class="inc reveal">
-          <p class="n">02</p>
-          <h3>주방</h3>
-          <ul class="inc-list">
-            <li>싱크대 상·하부장 내부 및 외부</li>
-            <li>싱크볼 및 수전 세척</li>
-            <li>가스레인지 및 인덕션 주변</li>
-            <li>후드 외부 및 필터</li>
-            <li>벽면 타일 및 주방 상판</li>
-            <li>서랍장 내부 및 외부</li>
-          </ul>
-        </article>
-        <article class="inc reveal">
-          <p class="n">03</p>
-          <h3>욕실 및 화장실</h3>
-          <ul class="inc-list">
-            <li>세면대 및 수전</li>
-            <li>변기 및 욕조</li>
-            <li>샤워부스 및 유리</li>
-            <li>거울 및 수납장</li>
-            <li>벽면 타일 및 바닥</li>
-            <li>배수구 및 환풍구 외부</li>
-            <li>기본 물때 및 오염 제거</li>
-          </ul>
-        </article>
-        <article class="inc reveal">
-          <p class="n">04</p>
-          <h3>베란다 및 다용도실</h3>
-          <ul class="inc-list">
-            <li>바닥 및 배수구</li>
-            <li>창틀 및 창문 레일</li>
-            <li>내부 유리창</li>
-            <li>벽면 및 천장 먼지 제거</li>
-            <li>세탁실 주변 청소</li>
-          </ul>
-        </article>
-        <article class="inc reveal">
-          <p class="n">05</p>
-          <h3>창문 및 기타</h3>
-          <ul class="inc-list">
-            <li>실내측 유리창</li>
-            <li>창틀 및 레일</li>
-            <li>현관문 및 신발장</li>
-            <li>현관 바닥 및 문틀</li>
-            <li>각종 수납공간</li>
-            <li>실내 전체 분진 및 잔여 먼지 제거</li>
-          </ul>
-        </article>
+        <details class="inc reveal" open>
+          <summary class="inc-head">
+            <span class="n">01</span>
+            <h3>거실 및 방</h3>
+            <span class="inc-sign" aria-hidden="true"></span>
+          </summary>
+  <ul class="inc-list">
+              <li>천장 및 벽면 먼지 제거</li>
+              <li>천장 몰딩 및 걸레받이 청소</li>
+              <li>조명 및 스위치, 콘센트 외부</li>
+              <li>문, 문틀 및 손잡이</li>
+              <li>붙박이장 및 수납장 내부·외부</li>
+              <li>바닥 및 바닥 모서리 청소</li>
+            </ul>
+        </details>
+        <details class="inc reveal" open>
+          <summary class="inc-head">
+            <span class="n">02</span>
+            <h3>주방</h3>
+            <span class="inc-sign" aria-hidden="true"></span>
+          </summary>
+  <ul class="inc-list">
+              <li>싱크대 상·하부장 내부 및 외부</li>
+              <li>싱크볼 및 수전 세척</li>
+              <li>가스레인지 및 인덕션 주변</li>
+              <li>후드 외부 및 필터</li>
+              <li>벽면 타일 및 주방 상판</li>
+              <li>서랍장 내부 및 외부</li>
+            </ul>
+        </details>
+        <details class="inc reveal" open>
+          <summary class="inc-head">
+            <span class="n">03</span>
+            <h3>욕실 및 화장실</h3>
+            <span class="inc-sign" aria-hidden="true"></span>
+          </summary>
+  <ul class="inc-list">
+              <li>세면대 및 수전</li>
+              <li>변기 및 욕조</li>
+              <li>샤워부스 및 유리</li>
+              <li>거울 및 수납장</li>
+              <li>벽면 타일 및 바닥</li>
+              <li>배수구 및 환풍구 외부</li>
+              <li>기본 물때 및 오염 제거</li>
+            </ul>
+        </details>
+        <details class="inc reveal" open>
+          <summary class="inc-head">
+            <span class="n">04</span>
+            <h3>베란다 및 다용도실</h3>
+            <span class="inc-sign" aria-hidden="true"></span>
+          </summary>
+  <ul class="inc-list">
+              <li>바닥 및 배수구</li>
+              <li>창틀 및 창문 레일</li>
+              <li>내부 유리창</li>
+              <li>벽면 및 천장 먼지 제거</li>
+              <li>세탁실 주변 청소</li>
+            </ul>
+        </details>
+        <details class="inc reveal" open>
+          <summary class="inc-head">
+            <span class="n">05</span>
+            <h3>창문 및 기타</h3>
+            <span class="inc-sign" aria-hidden="true"></span>
+          </summary>
+  <ul class="inc-list">
+              <li>실내측 유리창</li>
+              <li>창틀 및 레일</li>
+              <li>현관문 및 신발장</li>
+              <li>현관 바닥 및 문틀</li>
+              <li>각종 수납공간</li>
+              <li>실내 전체 분진 및 잔여 먼지 제거</li>
+            </ul>
+        </details>
       </div>
 
       <div class="inc-strip reveal">
@@ -1802,71 +2009,71 @@
       </div>
 
       <div class="faq">
-        <div class="faq-item reveal">
-          <button type="button" class="faq-q" aria-expanded="false" aria-controls="faq-a1">
-            <span class="n">Q1</span>
-            <span class="t">예약은 어떻게 진행되나요?</span>
-            <span class="faq-sign" aria-hidden="true"></span>
-          </button>
-          <div class="faq-a" id="faq-a1" role="region">
-            <div><p>전화나 문자로 <b>지역·방 구조·희망 날짜</b>를 알려 주시면 정찰 금액과 가능한 날짜를 함께 안내드립니다. 현장은 <b>100% 예약제</b>로 운영합니다.</p></div>
+        <details class="faq-item reveal" name="faq" open>
+          <summary class="faq-q">
+  <span class="n">Q1</span>
+              <span class="t">예약은 어떻게 진행되나요?</span>
+              <span class="faq-sign" aria-hidden="true"></span>
+          </summary>
+          <div class="faq-a" id="faq-a1">
+            <p>전화나 문자로 <b>지역·방 구조·희망 날짜</b>를 알려 주시면 정찰 금액과 가능한 날짜를 함께 안내드립니다. 현장은 <b>100% 예약제</b>로 운영합니다.</p>
           </div>
-        </div>
+        </details>
 
-        <div class="faq-item reveal">
-          <button type="button" class="faq-q" aria-expanded="false" aria-controls="faq-a2">
-            <span class="n">Q2</span>
-            <span class="t">상담한 금액이 현장에서 올라가지 않나요?</span>
-            <span class="faq-sign" aria-hidden="true"></span>
-          </button>
-          <div class="faq-a" id="faq-a2" role="region">
-            <div><p><b>방 개수 정찰제</b>로 안내드린 금액으로 진행합니다. 현장 추가금 없이 그대로입니다.</p></div>
+        <details class="faq-item reveal" name="faq">
+          <summary class="faq-q">
+  <span class="n">Q2</span>
+              <span class="t">상담한 금액이 현장에서 올라가지 않나요?</span>
+              <span class="faq-sign" aria-hidden="true"></span>
+          </summary>
+          <div class="faq-a" id="faq-a2">
+            <p><b>방 개수 정찰제</b>로 안내드린 금액으로 진행합니다. 현장 추가금 없이 그대로입니다.</p>
           </div>
-        </div>
+        </details>
 
-        <div class="faq-item reveal">
-          <button type="button" class="faq-q" aria-expanded="false" aria-controls="faq-a3">
-            <span class="n">Q3</span>
-            <span class="t">복층·사이청소는 왜 한 단계 위 요금인가요?</span>
-            <span class="faq-sign" aria-hidden="true"></span>
-          </button>
-          <div class="faq-a" id="faq-a3" role="region">
-            <div><p>복층·사이청소는 인원을 더 투입해 같은 품질을 유지하기 때문에 한 단계 위 요금으로 안내합니다.</p></div>
+        <details class="faq-item reveal" name="faq">
+          <summary class="faq-q">
+  <span class="n">Q3</span>
+              <span class="t">복층·사이청소는 왜 한 단계 위 요금인가요?</span>
+              <span class="faq-sign" aria-hidden="true"></span>
+          </summary>
+          <div class="faq-a" id="faq-a3">
+            <p>복층·사이청소는 인원을 더 투입해 같은 품질을 유지하기 때문에 한 단계 위 요금으로 안내합니다.</p>
           </div>
-        </div>
+        </details>
 
-        <div class="faq-item reveal">
-          <button type="button" class="faq-q" aria-expanded="false" aria-controls="faq-a4">
-            <span class="n">Q4</span>
-            <span class="t">가전과 에어컨도 포함되나요?</span>
-            <span class="faq-sign" aria-hidden="true"></span>
-          </button>
-          <div class="faq-a" id="faq-a4" role="region">
-            <div><p>원룸·오피스텔은 가전 포함입니다. 투룸 이상은 현장에 가전이 있으면 동일한 기준으로 진행합니다. <b>에어컨 필터 청소는 기본</b>이고, 분해 청소는 별도 상담입니다.</p></div>
+        <details class="faq-item reveal" name="faq">
+          <summary class="faq-q">
+  <span class="n">Q4</span>
+              <span class="t">가전과 에어컨도 포함되나요?</span>
+              <span class="faq-sign" aria-hidden="true"></span>
+          </summary>
+          <div class="faq-a" id="faq-a4">
+            <p>원룸·오피스텔은 가전 포함입니다. 투룸 이상은 현장에 가전이 있으면 동일한 기준으로 진행합니다. <b>에어컨 필터 청소는 기본</b>이고, 분해 청소는 별도 상담입니다.</p>
           </div>
-        </div>
+        </details>
 
-        <div class="faq-item reveal">
-          <button type="button" class="faq-q" aria-expanded="false" aria-controls="faq-a5">
-            <span class="n">Q5</span>
-            <span class="t">어떤 공간까지 기본으로 하나요?</span>
-            <span class="faq-sign" aria-hidden="true"></span>
-          </button>
-          <div class="faq-a" id="faq-a5" role="region">
-            <div><p>거실 및 방, 주방, 욕실 및 화장실, 베란다 및 다용도실, 창문 및 기타까지 기본으로 진행합니다. 천장·벽면 먼지, 붙박이장 내부, 후드와 타일, 욕실 물때, 창틀과 현관까지 포함이고, <b>실내 전체 분진과 잔여 먼지 제거</b>, 기본 곰팡이·니코틴 제거와 피톤치드 케어까지 마무리합니다.</p></div>
+        <details class="faq-item reveal" name="faq">
+          <summary class="faq-q">
+  <span class="n">Q5</span>
+              <span class="t">어떤 공간까지 기본으로 하나요?</span>
+              <span class="faq-sign" aria-hidden="true"></span>
+          </summary>
+          <div class="faq-a" id="faq-a5">
+            <p>거실 및 방, 주방, 욕실 및 화장실, 베란다 및 다용도실, 창문 및 기타까지 기본으로 진행합니다. 천장·벽면 먼지, 붙박이장 내부, 후드와 타일, 욕실 물때, 창틀과 현관까지 포함이고, <b>실내 전체 분진과 잔여 먼지 제거</b>, 기본 곰팡이·니코틴 제거와 피톤치드 케어까지 마무리합니다.</p>
           </div>
-        </div>
+        </details>
 
-        <div class="faq-item reveal">
-          <button type="button" class="faq-q" aria-expanded="false" aria-controls="faq-a6">
-            <span class="n">Q6</span>
-            <span class="t">클린벨 인터뷰에 소개된 업체인가요?</span>
-            <span class="faq-sign" aria-hidden="true"></span>
-          </button>
-          <div class="faq-a" id="faq-a6" role="region">
-            <div><p>네. 청소업체 비교 플랫폼 <b>클린벨</b>이 2026년 12월 9일 아이숨클린을 우수업체로 인터뷰해 소개했습니다(클린벨 평점 5.0). 인터뷰에서도 <b>정찰제</b>와 사전 안내 금액 외 <b>현장 추가금 없음</b>, <b>직영팀 시공</b> 원칙을 그대로 밝혔습니다. <a href="https://cleanbell.co.kr/interview/38" target="_blank" rel="noopener">인터뷰 전문 보기</a></p></div>
+        <details class="faq-item reveal" name="faq">
+          <summary class="faq-q">
+  <span class="n">Q6</span>
+              <span class="t">클린벨 인터뷰에 소개된 업체인가요?</span>
+              <span class="faq-sign" aria-hidden="true"></span>
+          </summary>
+          <div class="faq-a" id="faq-a6">
+            <p>네. 청소업체 비교 플랫폼 <b>클린벨</b>이 2026년 12월 9일 아이숨클린을 우수업체로 인터뷰해 소개했습니다(클린벨 평점 5.0). 인터뷰에서도 <b>정찰제</b>와 사전 안내 금액 외 <b>현장 추가금 없음</b>, <b>직영팀 시공</b> 원칙을 그대로 밝혔습니다. <a href="https://cleanbell.co.kr/interview/38" target="_blank" rel="noopener">인터뷰 전문 보기</a></p>
           </div>
-        </div>
+        </details>
       </div>
 
       <p class="more-link reveal">입주청소·이사청소·사이청소가 어떻게 다른지, 청소 전에 무엇을 준비해야 하는지, 작업 뒤 무엇을 확인하면 되는지는 <a href="https://isumclean.kr/guide/">청소 가이드</a>에 한 장으로 정리했습니다.</p>
@@ -2122,19 +2329,67 @@
     }, 700);
   });
 
-  /* ---- faq accordion ---- */
-  var items = document.querySelectorAll(".faq-item");
-  for (var k = 0; k < items.length; k++) {
-    (function (item) {
-      var btn = item.querySelector(".faq-q");
-      var panel = item.querySelector(".faq-a");
-      btn.addEventListener("click", function () {
-        var open = item.classList.toggle("is-open");
-        btn.setAttribute("aria-expanded", open ? "true" : "false");
-        panel.setAttribute("aria-hidden", open ? "false" : "true");
-      });
-      panel.setAttribute("aria-hidden", "true");
-    })(items[k]);
+  /* ---- sticky bars: measure topbar + quick menu for anchor offsets ---- */
+  var topbar = document.querySelector(".topbar");
+  var quickbar = document.querySelector(".quickbar");
+  var quickLinks = quickbar ? quickbar.querySelectorAll('a[href^="#"]') : [];
+  var quickTargets = [];
+  for (var q = 0; q < quickLinks.length; q++) {
+    var qid = quickLinks[q].getAttribute("href").slice(1);
+    var qel = document.getElementById(qid);
+    if (qel) quickTargets.push({ link: quickLinks[q], el: qel });
+  }
+  function syncBarMetrics() {
+    var root = document.documentElement;
+    if (topbar) root.style.setProperty("--top-h", topbar.getBoundingClientRect().height + "px");
+    if (quickbar) root.style.setProperty("--quick-h", quickbar.getBoundingClientRect().height + "px");
+  }
+  syncBarMetrics();
+  window.addEventListener("resize", syncBarMetrics);
+  window.addEventListener("load", syncBarMetrics);
+
+  /* ---- quick menu scroll spy ---- */
+  var spyTick = false;
+  function updateQuickSpy() {
+    spyTick = false;
+    if (!quickTargets.length) return;
+    var offset = (topbar ? topbar.getBoundingClientRect().height : 0) +
+                 (quickbar ? quickbar.getBoundingClientRect().height : 0) + 24;
+    var y = window.pageYOffset + offset;
+    var active = null, activeTop = -1;
+    for (var i = 0; i < quickTargets.length; i++) {
+      var top = quickTargets[i].el.getBoundingClientRect().top + window.pageYOffset;
+      if (top <= y && top > activeTop) { active = quickTargets[i]; activeTop = top; }
+    }
+    for (var j = 0; j < quickTargets.length; j++) {
+      var on = quickTargets[j] === active;
+      quickTargets[j].link.classList.toggle("is-active", on);
+      if (on) quickTargets[j].link.setAttribute("aria-current", "true");
+      else quickTargets[j].link.removeAttribute("aria-current");
+    }
+  }
+  window.addEventListener("scroll", function () {
+    if (!spyTick) { spyTick = true; window.requestAnimationFrame(updateQuickSpy); }
+  }, { passive: true });
+  updateQuickSpy();
+
+  /* ---- included checklist: fold on mobile (first open), all open on desktop ---- */
+  var incList = document.querySelectorAll("details.inc");
+  var mobileMq = window.matchMedia ? window.matchMedia("(max-width: 768px)") : null;
+  function syncIncluded() {
+    var mobile = mobileMq ? mobileMq.matches : false;
+    for (var i = 0; i < incList.length; i++) {
+      if (mobile) incList[i].setAttribute("name", "inc");
+      else incList[i].removeAttribute("name");
+    }
+    for (var j = 0; j < incList.length; j++) {
+      incList[j].open = mobile ? j === 0 : true;
+    }
+  }
+  syncIncluded();
+  if (mobileMq) {
+    if (mobileMq.addEventListener) mobileMq.addEventListener("change", syncIncluded);
+    else if (mobileMq.addListener) mobileMq.addListener(syncIncluded);
   }
 
   /* ---- reveal on scroll ---- */

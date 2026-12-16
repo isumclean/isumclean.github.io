@@ -934,6 +934,52 @@
     .ch-txt{gap:3px}
     .ch-arrow{position:absolute;top:16px;right:14px;margin:0}
   }
+  /* ---------- hero h1 keyword line ---------- */
+  .h1-key{
+    display:block;margin-top:13px;
+    font-size:clamp(14px,3.5vw,16px);line-height:1.7;font-weight:500;
+    letter-spacing:-.005em;color:#BDB6A9;word-break:keep-all;text-wrap:balance;
+  }
+
+  /* ---------- before / after ---------- */
+  .ba-grid{
+    margin:clamp(24px,4.6vw,38px) 0 0;padding:0;list-style:none;
+    display:grid;gap:12px;
+  }
+  .ba-card{
+    display:grid;height:100%;overflow:hidden;
+    background:var(--card);border:1px solid var(--line-l);border-radius:2px;
+  }
+  .ba-pair{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line-l)}
+  .ba-shot{position:relative;margin:0;background:#101014}
+  .ba-shot img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+  .ba-tag{
+    position:absolute;top:9px;left:9px;padding:3px 7px 4px;border-radius:1px;
+    font-family:inherit;font-size:11px;font-weight:600;letter-spacing:.06em;
+    color:#17151A;background:rgba(247,243,235,.94);
+  }
+  .ba-shot.is-after .ba-tag{background:var(--gold);color:#1B1508}
+  .ba-body{padding:15px 16px 17px;display:grid;gap:6px;align-content:start}
+  .ba-meta{font-family:var(--mono);font-size:10.2px;letter-spacing:.06em;color:var(--gold-dp)}
+  .ba-name{font-size:15.4px;font-weight:700;line-height:1.42;letter-spacing:-.022em;color:var(--t-l);word-break:keep-all}
+  .ba-desc{font-size:13.2px;line-height:1.72;color:var(--t-lm);word-break:keep-all}
+  .ba-link{
+    margin-top:3px;justify-self:start;font-size:12.4px;font-weight:600;color:var(--gold-dp);
+    border-bottom:1px solid rgba(140,106,46,.35);padding-bottom:1px;
+  }
+  .ba-note{margin-top:18px;font-size:12.6px;line-height:1.8;color:var(--t-lm);word-break:keep-all}
+
+  /* ---------- guide cross link ---------- */
+  .more-link{margin-top:22px;font-size:13.6px;line-height:1.85;color:var(--t-lm);word-break:keep-all}
+  .more-link a{
+    color:var(--gold-dp);font-weight:650;
+    border-bottom:1px solid rgba(140,106,46,.45);padding-bottom:1px;
+  }
+
+  @media (min-width:760px){
+    .ba-grid{grid-template-columns:1fr 1fr}
+  }
+
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     .reveal{opacity:1;transform:none;transition:none}
@@ -965,13 +1011,13 @@
       <div class="hero-grid">
         <div class="hero-copy">
           <p class="eyebrow">i-sum CLEAN</p>
-          <h1>청소의 기준을 바꾸다.</h1>
+          <h1>청소의 기준을 바꾸다.<span class="h1-key">아이숨클린 · 서울·경기 입주청소·이사청소·사이청소</span></h1>
           <p class="hero-em">정찰제 · 현장 추가금 없음</p>
           <p class="hero-copyline">가격은 투명하게, 청소는 타협 없이.</p>
 
           <div class="hero-sig">
             <p class="hero-sig-brand"><span>i-sum CLEAN</span><i aria-hidden="true">|</i>아이숨클린</p>
-            <p class="hero-sig-scope">서울·경기 입주청소 · 이사청소 · 거주청소 · 상업시설 청소</p>
+            <p class="hero-sig-scope">서울·경기 전역 · 직영팀 직접 시공 · 100% 예약제 · 컬비(KIRBY) 미세분진 케어</p>
           </div>
 
           <a class="hero-verify" href="https://cleanbell.co.kr/interview/38" target="_blank" rel="noopener">
@@ -1086,7 +1132,8 @@
 
         <p class="sheet-foot">
           <b>가전 포함 기준</b> — 원룸·오피스텔은 가전 포함입니다. 투룸 이상은 현장에 가전이 있으면 동일한 기준으로 진행합니다. 에어컨 필터 청소는 기본, 분해 청소는 별도 상담입니다.<br>
-          <a href="https://isumclean.kr/price/">요금 안내 페이지에서 기본 포함 범위와 원칙까지 보기 →</a>
+          <a href="https://isumclean.kr/price/">요금 안내 페이지에서 기본 포함 범위와 원칙까지 보기 →</a><br>
+          <a href="/guide/">입주·이사·사이청소 차이와 청소 전 준비사항 보기 →</a>
         </p>
       </div>
     </div>
@@ -1226,7 +1273,7 @@
     </div>
   </section>
 
-  <!-- ===== 05 gallery ===== -->
+  <!-- ===== 04 gallery ===== -->
   <section class="sec sec--dark" id="work">
     <div class="wrap">
       <div class="sec-head reveal">
@@ -1260,11 +1307,131 @@
     </div>
   </section>
 
-  <!-- ===== 05 cases ===== -->
+  <!-- ===== 05 before / after ===== -->
+  <section class="sec sec--ivory" id="before-after">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="sec-no">05 / BEFORE &amp; AFTER</p>
+        <h2>같은 자리,<br>전과 후</h2>
+        <p class="sec-lead">블로그 현장 글에 올린 사진 가운데, 같은 공간을 전·후로 찍은 네 쌍입니다. 현장명과 촬영일은 블로그 원문 그대로이고, 사진은 밝기·색을 건드리지 않고 크기만 줄였습니다.</p>
+      </div>
+
+      <ul class="ba-grid">
+        <li class="reveal">
+          <article class="ba-card">
+            <div class="ba-pair">
+              <figure class="ba-shot">
+                <picture>
+                  <source srcset="images/before-after/aircon-filter-before.webp" type="image/webp">
+                  <img src="images/before-after/aircon-filter-before.jpg" width="760" height="950" alt="송파 삼전동 빌라 에어컨을 열었을 때 필터와 핀에 끼어 있던 분진과 곰팡이 (청소 전)" loading="lazy">
+                </picture>
+                <figcaption class="ba-tag">전</figcaption>
+              </figure>
+              <figure class="ba-shot is-after">
+                <picture>
+                  <source srcset="images/before-after/aircon-filter-after.webp" type="image/webp">
+                  <img src="images/before-after/aircon-filter-after.jpg" width="760" height="950" alt="필터와 핀을 정리한 뒤 같은 에어컨 내부 (청소 후)" loading="lazy">
+                </picture>
+                <figcaption class="ba-tag">후</figcaption>
+              </figure>
+            </div>
+            <div class="ba-body">
+              <p class="ba-meta">서울 송파 삼전동 · 사이청소 · 2026.12.08</p>
+              <p class="ba-name">에어컨 필터·핀 곰팡이</p>
+              <p class="ba-desc">필터와 핀에 낀 분진과 곰팡이를 정리한 뒤, 같은 에어컨을 다시 찍었습니다. 이사 30분 전까지 마무리한 날의 사진입니다.</p>
+              <a class="ba-link" href="https://blog.naver.com/i-sum_/224509179230" target="_blank" rel="noopener">블로그 원문</a>
+            </div>
+          </article>
+        </li>
+        <li class="reveal">
+          <article class="ba-card">
+            <div class="ba-pair">
+              <figure class="ba-shot">
+                <picture>
+                  <source srcset="images/before-after/bath-silicone-before.webp" type="image/webp">
+                  <img src="images/before-after/bath-silicone-before.jpg" width="760" height="950" alt="일산 은행마을3단지 욕조 모서리 실리콘을 따라 번진 검은 곰팡이 (청소 전)" loading="lazy">
+                </picture>
+                <figcaption class="ba-tag">전</figcaption>
+              </figure>
+              <figure class="ba-shot is-after">
+                <picture>
+                  <source srcset="images/before-after/bath-silicone-after.webp" type="image/webp">
+                  <img src="images/before-after/bath-silicone-after.jpg" width="760" height="950" alt="실리콘 곰팡이를 제거한 같은 욕조 모서리 (청소 후)" loading="lazy">
+                </picture>
+                <figcaption class="ba-tag">후</figcaption>
+              </figure>
+            </div>
+            <div class="ba-body">
+              <p class="ba-meta">경기 고양 일산 은행마을3단지 · 입주청소·사이청소 · 2026.12.03</p>
+              <p class="ba-name">욕조 모서리 실리콘 곰팡이</p>
+              <p class="ba-desc">욕조 모서리 실리콘을 따라 검게 번진 곰팡이를 걷어낸 뒤, 같은 모서리를 다시 찍었습니다.</p>
+              <a class="ba-link" href="https://blog.naver.com/i-sum_/224502684005" target="_blank" rel="noopener">블로그 원문</a>
+            </div>
+          </article>
+        </li>
+        <li class="reveal">
+          <article class="ba-card">
+            <div class="ba-pair">
+              <figure class="ba-shot">
+                <picture>
+                  <source srcset="images/before-after/balcony-drain-before.webp" type="image/webp">
+                  <img src="images/before-after/balcony-drain-before.jpg" width="760" height="950" alt="고양 능곡 양우내안애 베란다 배수구 주변에 굳어 있던 오염 (청소 전)" loading="lazy">
+                </picture>
+                <figcaption class="ba-tag">전</figcaption>
+              </figure>
+              <figure class="ba-shot is-after">
+                <picture>
+                  <source srcset="images/before-after/balcony-drain-after.webp" type="image/webp">
+                  <img src="images/before-after/balcony-drain-after.jpg" width="760" height="950" alt="배수구 커버와 트랩까지 세척한 같은 자리 (청소 후)" loading="lazy">
+                </picture>
+                <figcaption class="ba-tag">후</figcaption>
+              </figure>
+            </div>
+            <div class="ba-body">
+              <p class="ba-meta">경기 고양 능곡 양우내안애 · 입주청소 · 2026.11.05</p>
+              <p class="ba-name">베란다 배수구</p>
+              <p class="ba-desc">배수구 주변에 굳어 있던 오염을 걷어내고 커버와 트랩까지 세척했습니다. 같은 자리에서 찍은 사진입니다.</p>
+              <a class="ba-link" href="https://blog.naver.com/i-sum_/224466099615" target="_blank" rel="noopener">블로그 원문</a>
+            </div>
+          </article>
+        </li>
+        <li class="reveal">
+          <article class="ba-card">
+            <div class="ba-pair">
+              <figure class="ba-shot">
+                <picture>
+                  <source srcset="images/before-after/outdoor-unit-before.webp" type="image/webp">
+                  <img src="images/before-after/outdoor-unit-before.jpg" width="760" height="950" alt="마포 대명피렌체 실외기실 벽면과 모서리에 번진 곰팡이 (청소 전)" loading="lazy">
+                </picture>
+                <figcaption class="ba-tag">전</figcaption>
+              </figure>
+              <figure class="ba-shot is-after">
+                <picture>
+                  <source srcset="images/before-after/outdoor-unit-after.webp" type="image/webp">
+                  <img src="images/before-after/outdoor-unit-after.jpg" width="760" height="950" alt="실외기실 벽면의 곰팡이를 제거한 같은 자리 (청소 후)" loading="lazy">
+                </picture>
+                <figcaption class="ba-tag">후</figcaption>
+              </figure>
+            </div>
+            <div class="ba-body">
+              <p class="ba-meta">서울 마포 대명피렌체 · 2룸 이사청소 · 2026.10.08</p>
+              <p class="ba-name">실외기실 벽면 곰팡이</p>
+              <p class="ba-desc">실외기실 벽면과 모서리에 넓게 자리 잡은 곰팡이를 제거했습니다. 배관과 바닥 라인이 그대로 남아 있는 같은 자리입니다.</p>
+              <a class="ba-link" href="https://blog.naver.com/i-sum_/224435712640" target="_blank" rel="noopener">블로그 원문</a>
+            </div>
+          </article>
+        </li>
+      </ul>
+
+      <p class="ba-note reveal">사진은 블로그 현장 글에 올린 그대로이고, 현장마다 오염 상태와 구조가 달라 결과도 다릅니다. 작업 사례 전체는 <a href="https://isumclean.kr/cases/" style="color:var(--gold-dp);font-weight:650;border-bottom:1px solid rgba(140,106,46,.45)">작업 사례</a>에 정리해 두었습니다.</p>
+    </div>
+  </section>
+
+  <!-- ===== 06 cases ===== -->
   <section class="sec cases-sec" id="cases">
     <div class="wrap">
       <div class="sec-head reveal">
-        <p class="sec-no">05 / CASES</p>
+        <p class="sec-no">06 / CASES</p>
         <h2>최근 작업 사례</h2>
         <p class="sec-lead">지역·구조·투입 인원·금액과 실제 현장 사진을 그대로 정리했습니다. 블로그 원문과 함께 보실 수 있습니다.</p>
       </div>
@@ -1542,11 +1709,11 @@
     </div>
   </section>
 
-  <!-- ===== 06 reviews (네이버 플레이스 실제 후기) ===== -->
+  <!-- ===== 07 reviews (네이버 플레이스 실제 후기) ===== -->
   <section class="sec reviews-sec" id="reviews">
     <div class="wrap">
       <div class="sec-head reveal">
-        <p class="sec-no">06 / REVIEWS</p>
+        <p class="sec-no">07 / REVIEWS</p>
         <h2>실제 고객 후기</h2>
         <p class="sec-lead">네이버 플레이스에 공개된 방문자 리뷰 가운데 내용이 충실한 후기를 골라 원문 그대로 옮겼습니다. 작성일과 청소 항목, 네이버에 표시된 작성자 아이디를 함께 적었습니다.</p>
       </div>
@@ -1625,11 +1792,11 @@
     </div>
   </section>
 
-  <!-- ===== 07 faq ===== -->
+  <!-- ===== 08 faq ===== -->
   <section class="sec sec--paper" id="faq">
     <div class="wrap">
       <div class="sec-head reveal">
-        <p class="sec-no">07 / FAQ</p>
+        <p class="sec-no">08 / FAQ</p>
         <h2>자주 묻는 질문</h2>
         <p class="sec-lead">상담 전에 가장 많이 물으시는 여섯 가지입니다.</p>
       </div>
@@ -1701,13 +1868,15 @@
           </div>
         </div>
       </div>
+
+      <p class="more-link reveal">입주청소·이사청소·사이청소가 어떻게 다른지, 청소 전에 무엇을 준비해야 하는지, 작업 뒤 무엇을 확인하면 되는지는 <a href="/guide/">청소 가이드</a>에 한 장으로 정리했습니다.</p>
     </div>
   </section>
 
-  <!-- ===== 06 channels ===== -->
+  <!-- ===== 09 channels ===== -->
   <section class="sec channels" id="channels">
     <div class="wrap">
-      <p class="sec-no reveal">08 / CHANNELS</p>
+      <p class="sec-no reveal">09 / CHANNELS</p>
       <h2 class="reveal">아이숨클린 공식 채널</h2>
       <p class="ch-lead reveal">현장 사진과 후기는 채널마다 조금씩 다르게 올라갑니다. 맨 위 카카오톡에서는 바로 상담하실 수 있고, 이어지는 다섯 곳이 아이숨클린이 직접 운영하는 공식 채널입니다.</p>
 
@@ -1781,7 +1950,7 @@
   <!-- ===== 07 closing ===== -->
   <section class="sec closing" id="contact">
     <div class="wrap">
-      <p class="sec-no reveal">09 / CONTACT</p>
+      <p class="sec-no reveal">10 / CONTACT</p>
       <h2 class="reveal">상담 및 예약</h2>
       <p class="reveal">서울·경기 전역에서 진행합니다. 지역과 방 구조만 알려 주시면 금액은 바로 나옵니다.</p>
 
@@ -1803,6 +1972,7 @@
           <div><dt>상담</dt><dd><a href="tel:01030189441">010-3018-9441</a></dd></div>
           <div><dt>지역</dt><dd>서울·경기</dd></div>
           <div><dt>요금</dt><dd><a href="https://isumclean.kr/price/">방 개수 정찰제 요금 안내</a> · 원룸 22만 ~ 4룸 55만</dd></div>
+          <div><dt>가이드</dt><dd><a href="/guide/">입주·이사·사이청소 차이와 준비사항</a></dd></div>
           <div><dt>사업자</dt><dd>680-48-01258</dd></div>
           <div><dt>주소</dt><dd>경기도 고양시 일산서구 산현로 15, 501-A36호</dd></div>
           <div><dt>인터뷰</dt><dd><a href="https://cleanbell.co.kr/interview/38" target="_blank" rel="noopener">클린벨 우수업체 인터뷰</a> · 평점 5.0</dd></div>

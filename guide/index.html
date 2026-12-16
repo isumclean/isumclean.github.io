@@ -455,6 +455,27 @@
     .prep{grid-template-columns:1fr 1fr}
     .check{grid-template-columns:1fr 1fr}
   }
+
+  /* 좌우 스크롤 대신 카드로 쌓아 보여 주는 좁은 화면 */
+  @media (max-width:639px){
+    .gtable{border:0;background:transparent;border-radius:0;overflow:visible}
+    .gtable table{min-width:0;display:block}
+    .gtable caption{padding:0 0 8px;border-bottom:0}
+    .gtable thead{display:none}
+    .gtable tbody{display:block}
+    .gtable tbody tr{
+      display:block;margin-bottom:10px;padding:4px 0 2px;
+      background:var(--card);border:1px solid var(--line-l);border-radius:2px;
+    }
+    .gtable tbody tr:last-child{margin-bottom:0}
+    .gtable tbody th{display:block;padding:11px 14px 2px;font-size:14.6px;white-space:normal}
+    .gtable tbody td{display:block;padding:3px 14px 6px;border-bottom:0;font-size:13.2px}
+    .gtable tbody td::before{
+      content:attr(data-label);display:block;margin-bottom:2px;
+      font-family:var(--mono);font-size:9.6px;letter-spacing:.1em;color:var(--gold-dp);
+    }
+    .gtable .money{white-space:normal}
+  }
 </style>
 </head>
 
@@ -511,21 +532,21 @@
             <tbody>
               <tr>
                 <th scope="row">입 주 청 소</th>
-                <td>새 집에 들어가기 전</td>
-                <td>공사 분진, 보양 자국, 새 가전·수납장 안쪽 먼지. 신축·인테리어 후 잔여물이 중심입니다.</td>
-                <td class="money">원룸 22만 · 투룸 33만<br>3룸 44만 · 4룸 55만</td>
+                <td data-label="언제">새 집에 들어가기 전</td>
+                <td data-label="무엇을">공사 분진, 보양 자국, 새 가전·수납장 안쪽 먼지. 신축·인테리어 후 잔여물이 중심입니다.</td>
+                <td class="money" data-label="금액 기준">원룸 22만 · 투룸 33만<br>3룸 44만 · 4룸 55만</td>
               </tr>
               <tr>
                 <th scope="row">이 사 청 소</th>
-                <td>살던 집을 비운 뒤 (이사 전)</td>
-                <td>생활 오염, 욕실 물때·곰팡이, 주방 기름때, 냄새. 다음 사람이 들어오기 전 상태를 되돌립니다.</td>
-                <td class="money">입주청소와 같은 표<br>(방 개수 기준)</td>
+                <td data-label="언제">살던 집을 비운 뒤 (이사 전)</td>
+                <td data-label="무엇을">생활 오염, 욕실 물때·곰팡이, 주방 기름때, 냄새. 다음 사람이 들어오기 전 상태를 되돌립니다.</td>
+                <td class="money" data-label="금액 기준">입주청소와 같은 표<br>(방 개수 기준)</td>
               </tr>
               <tr>
                 <th scope="row">사 이 청 소</th>
-                <td>앞 세입자가 나간 뒤 다음 입주 전</td>
-                <td>두 세대 사이에 남은 오염을 정리합니다. 같은 시간에 같은 인원으로는 일반 입주청소와 같은 품질을 내기 어려워 인원을 더 투입합니다.</td>
-                <td class="money">한 단계 위<br>투룸 44만 · 3룸 55만</td>
+                <td data-label="언제">앞 세입자가 나간 뒤 다음 입주 전</td>
+                <td data-label="무엇을">두 세대 사이에 남은 오염을 정리합니다. 같은 시간에 같은 인원으로는 일반 입주청소와 같은 품질을 내기 어려워 인원을 더 투입합니다.</td>
+                <td class="money" data-label="금액 기준">한 단계 위<br>투룸 44만 · 3룸 55만</td>
               </tr>
             </tbody>
           </table>
@@ -582,23 +603,23 @@
             <tbody>
               <tr>
                 <th scope="row">원 룸</th>
-                <td>직영팀 2명</td>
-                <td>판교역 SK허브 원룸 · 22만 원</td>
+                <td data-label="투입 인원">직영팀 2명</td>
+                <td data-label="사례">판교역 SK허브 원룸 · 22만 원</td>
               </tr>
               <tr>
                 <th scope="row">투 룸</th>
-                <td>직영팀 3명</td>
-                <td>과천 갈현동 2룸 · 33만 원 / 은평 자이더스타 2룸 · 33만 원</td>
+                <td data-label="투입 인원">직영팀 3명</td>
+                <td data-label="사례">과천 갈현동 2룸 · 33만 원 / 은평 자이더스타 2룸 · 33만 원</td>
               </tr>
               <tr>
                 <th scope="row">3 룸</th>
-                <td>직영팀 3∼4명</td>
-                <td>일산동구 3룸 · 44만 원(3명) / 파주 운정 35평 3룸 · 44만 원(4명)</td>
+                <td data-label="투입 인원">직영팀 3∼4명</td>
+                <td data-label="사례">일산동구 3룸 · 44만 원(3명) / 파주 운정 35평 3룸 · 44만 원(4명)</td>
               </tr>
               <tr>
                 <th scope="row">4 룸</th>
-                <td>직영팀 5명</td>
-                <td>부천 은하마을 37평 4룸 · 55만 원(5명)</td>
+                <td data-label="투입 인원">직영팀 5명</td>
+                <td data-label="사례">부천 은하마을 37평 4룸 · 55만 원(5명)</td>
               </tr>
             </tbody>
           </table>

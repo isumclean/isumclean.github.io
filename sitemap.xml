@@ -8,7 +8,7 @@
   </url>
   <url>
     <loc>https://isumclean.kr/cases/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -65,6 +65,12 @@
     <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://isumclean.kr/cases/gunpo-yongho-maeul-ipyeonhansesang.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://isumclean.kr/cases/ilsan-eunhaengmaeul3-danji-between.html</loc>

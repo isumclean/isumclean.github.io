@@ -129,10 +129,50 @@
         },
         {
           "@type": "Question",
-          "name": "20평대 입주청소는 얼마인가요?",
+          "name": "20평 입주청소 비용은 얼마 정도인가요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "방 개수로 정해지므로 20평대는 보통 투룸 33만 원이나 3룸 44만 원입니다. 같은 20평대라도 방이 몇 개인지에 따라 금액이 갈리므로, 상담할 때 방 개수만 알려 주시면 바로 안내드립니다."
+            "text": "20평대는 보통 투룸 33만 원 또는 3룸 44만 원입니다. 같은 20평대라도 방이 2개면 33만 원, 3개면 44만 원이므로 상담할 때 방 개수만 알려 주시면 바로 안내드립니다. 금액은 평수가 아니라 방 개수 기준입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "입주청소 평균 비용은 얼마인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "입주청소 비용은 평수가 아니라 방 개수로 먼저 정해집니다. 원룸 22만 원, 투룸 33만 원, 3룸 44만 원, 4룸 55만 원이고, 복층·사이청소는 한 단계 위 요금입니다. 현장 추가금 없이 안내한 금액으로 진행합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "17평 입주청소 비용은 얼마인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "17평대는 보통 원룸 22만 원 또는 투룸 33만 원입니다. 같은 평수라도 방이 1개면 22만 원, 2개면 33만 원으로 금액은 방 개수 기준입니다. 상담에서 방 구조를 확인하면 금액이 바로 정해집니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "30평대 입주청소 비용은 얼마인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "30평대는 방이 3개면 3룸 44만 원, 방이 4개면 4룸 55만 원입니다. 복층·사이청소는 인원을 더 투입해 한 단계 위 요금으로 안내하고, 4룸 복층·사이는 구조를 확인한 뒤 별도로 안내합니다. 금액은 평수가 아니라 방 개수 기준입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "32평 아파트 입주청소 비용은 얼마인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "32평은 보통 3룸 44만 원이고, 방이 4개면 4룸 55만 원입니다. 복층·사이청소는 한 단계 위 요금이고, 화장실 수와 베란다 구조는 상담에서 함께 확인합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "입주청소 평당 비용은 어떻게 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아이숨클린은 평당 단가를 곱하지 않고 방 개수 정찰제를 씁니다. 원룸 22만 원, 투룸 33만 원, 3룸 44만 원, 4룸 55만 원이며, 평수가 아니라 방 개수로 금액이 정해집니다."
           }
         },
         {
@@ -141,14 +181,6 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "짐을 넣기 전에 끝나야 하므로 이사 전날이나 이사 당일 이사 시작 전이 일반적입니다. 이사 일정이 당겨지거나 짐 반출이 늦어지면 실제 작업 시간이 줄어들기 때문에, 날짜가 정해지는 즉시 예약하시는 편이 안전합니다. 현장은 100% 예약제로 운영합니다."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "정찰제와 평당 가격은 무엇이 다른가요?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "정찰제는 방 개수로 금액을 먼저 정하고 그 금액으로 진행하는 방식입니다. 평당 가격은 면적에 단가를 곱하는 방식이라 현장 상태에 따라 금액이 달라질 수 있습니다. 아이숨클린은 방 개수 정찰제로 상담할 때 안내한 금액에 현장 추가금 없이 진행합니다."
           }
         },
         {
@@ -451,6 +483,13 @@
   .check h3{margin:0;font-size:15.4px;font-weight:700;letter-spacing:-.022em;color:var(--t-l)}
   .check h3 span{font-family:var(--mono);font-size:10.2px;font-weight:500;letter-spacing:.12em;color:var(--gold-dp);margin-right:8px}
 
+  /* 비용 섹션 — 40~60자 요약 답변 */
+  .short-ans{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+  .short-ans li{padding:13px 15px 14px;background:var(--card);border:1px solid var(--line-l);
+    border-left:2px solid var(--gold);border-radius:2px}
+  .short-ans .q{display:block;font-family:var(--mono);font-size:10.6px;letter-spacing:.04em;color:var(--gold-dp)}
+  .short-ans .a{display:block;margin-top:5px;font-size:14.2px;font-weight:600;line-height:1.7;color:var(--t-l);word-break:keep-all}
+
   @media (min-width:760px){
     .prep{grid-template-columns:1fr 1fr}
     .check{grid-template-columns:1fr 1fr}
@@ -557,8 +596,74 @@
         </div>
       </div>
 
+      <div class="block" id="cost-by-rooms">
+        <p class="sec-no">02 / COST</p>
+        <h2>입주청소 비용, 평수보다 방 개수로 정해집니다</h2>
+        <div class="prose">
+          <p>아이숨클린은 평수가 아니라 <strong>방 개수 정찰제</strong>를 씁니다. 원룸 22만 원, 투룸 33만 원, 3룸 44만 원, 4룸 55만 원이고, 안내한 금액에 현장 추가금 없이 진행합니다. 복층·사이청소는 인원을 더 투입해 한 단계 위 요금입니다.</p>
+        </div>
+        <ul class="short-ans" aria-label="입주청소 비용 요약 답변">
+          <li><span class="q">입주청소 평균 비용은 얼마인가요?</span><span class="a">입주청소는 방 개수 정찰제로 원룸 22만·투룸 33만·3룸 44만·4룸 55만 원이고, 추가금은 없습니다.</span></li>
+          <li><span class="q">20평 입주청소 비용은 얼마 정도인가요?</span><span class="a">20평대 입주청소는 투룸 33만 원 또는 3룸 44만 원입니다. 평수가 아니라 방 개수로 정해집니다.</span></li>
+          <li><span class="q">17평 입주청소 비용은 얼마인가요?</span><span class="a">17평 입주청소는 원룸이면 22만 원, 투룸이면 33만 원입니다. 금액은 방 개수로 정해집니다.</span></li>
+          <li><span class="q">30평대 입주청소 비용은 얼마인가요?</span><span class="a">30평대 입주청소는 3룸 44만 원, 4룸 55만 원입니다. 금액은 평수가 아니라 방 개수로 정해집니다.</span></li>
+          <li><span class="q">32평 아파트 입주청소 비용은 얼마인가요?</span><span class="a">32평 입주청소는 보통 3룸 44만 원이고, 방이 4개면 4룸 55만 원으로 진행합니다.</span></li>
+          <li><span class="q">입주청소 평당 비용은 어떻게 되나요?</span><span class="a">아이숨클린은 평당 단가 대신 방 개수 정찰제로 원룸 22만·투룸 33만·3룸 44만 원을 씁니다.</span></li>
+        </ul>
+        <div class="gtable">
+          <table>
+            <caption>평수·방 구성별 정찰 금액 (참고 예시 · 금액은 방 개수 기준)</caption>
+            <thead>
+              <tr><th scope="col">평수 예시</th><th scope="col">흔한 방 구성</th><th scope="col">적용 기준</th><th scope="col">정찰 금액</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">원룸·오피스텔(17평 이하 포함)</th>
+                <td data-label="흔한 방 구성">원룸</td>
+                <td data-label="적용 기준">원룸 입주청소</td>
+                <td class="money" data-label="정찰 금액">22만 원</td>
+              </tr>
+              <tr>
+                <th scope="row">17평대~20평대</th>
+                <td data-label="흔한 방 구성">투룸</td>
+                <td data-label="적용 기준">투룸 입주청소</td>
+                <td class="money" data-label="정찰 금액">33만 원</td>
+              </tr>
+              <tr>
+                <th scope="row">20평대~24평</th>
+                <td data-label="흔한 방 구성">3룸</td>
+                <td data-label="적용 기준">3룸 입주청소</td>
+                <td class="money" data-label="정찰 금액">44만 원</td>
+              </tr>
+              <tr>
+                <th scope="row">30평대</th>
+                <td data-label="흔한 방 구성">3룸</td>
+                <td data-label="적용 기준">3룸 입주청소</td>
+                <td class="money" data-label="정찰 금액">44만 원</td>
+              </tr>
+              <tr>
+                <th scope="row">30평대</th>
+                <td data-label="흔한 방 구성">4룸</td>
+                <td data-label="적용 기준">4룸 입주청소</td>
+                <td class="money" data-label="정찰 금액">55만 원</td>
+              </tr>
+              <tr>
+                <th scope="row">어느 평형이든</th>
+                <td data-label="흔한 방 구성">복층·사이청소</td>
+                <td data-label="적용 기준">원룸 33만·투룸 44만·3룸 55만</td>
+                <td class="money" data-label="정찰 금액">한 단계 위</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="note">
+          <b>참고</b>
+          같은 평수라도 방이 2개면 33만 원, 3개면 44만 원처럼 갈립니다. 평수는 참고용이며, 상담에서 방 개수만 알려 주시면 금액이 바로 정해집니다. 이사청소도 입주청소와 같은 표를 쓰고, 원룸·오피스텔은 가전 포함, 투룸 이상은 현장에 가전이 있으면 같은 기준으로 봅니다. 에어컨 필터 청소는 기본, 분해 청소는 별도 상담입니다.
+        </div>
+      </div>
+
       <div class="block">
-        <p class="sec-no">02 / PREPARE</p>
+        <p class="sec-no">03 / PREPARE</p>
         <h2>청소 전에 준비할 것</h2>
         <div class="prose">
           <p>현장에서 막히는 일은 대부분 청소 실력이 아니라 준비에서 생깁니다. 전기와 수도, 폐기물, 출입 방법 네 가지만 미리 정리해 주시면 작업이 늦어지지 않습니다.</p>
@@ -588,7 +693,7 @@
       </div>
 
       <div class="block">
-        <p class="sec-no">03 / TIME</p>
+        <p class="sec-no">04 / TIME</p>
         <h2>작업 인원과 걸리는 시간</h2>
         <div class="prose">
           <p>작업 시간은 방 개수만으로 정해지지 않습니다. 같은 3룸이라도 화장실 수와 베란다·복도 구조, 오염 상태에 따라 투입 인원과 시간이 달라집니다. 그래서 시간을 먼저 약속하기보다 이사 일정에 맞춰 시작 시간을 정하고, 그날 안에 끝내는 쪽으로 계획합니다.</p>
@@ -631,7 +736,7 @@
       </div>
 
       <div class="block">
-        <p class="sec-no">04 / CHECK</p>
+        <p class="sec-no">05 / CHECK</p>
         <h2>작업이 끝나면 이 순서로 확인하세요</h2>
         <div class="prose">
           <p>청소는 끝난 뒤 확인하는 시간까지가 작업입니다. 아이숨클린은 마무리 후 고객과 함께 현장을 확인하고, 부족한 부분은 그 자리에서 보완합니다. 아래는 공간별로 확인하시면 좋은 항목입니다.</p>
@@ -681,7 +786,7 @@
       </div>
 
       <div class="block">
-        <p class="sec-no">05 / FAQ</p>
+        <p class="sec-no">06 / FAQ</p>
         <h2>가이드에서 자주 받는 질문</h2>
         <div class="faq">
         <details>
@@ -697,23 +802,39 @@
           <p>방 3개 기준 44만 원입니다. 24평이라도 방이 2개면 33만 원이 기준이 됩니다. 금액은 평수가 아니라 방 개수로 먼저 정해지고, 화장실 수와 베란다 구조는 상담에서 함께 확인합니다. 안내한 금액에 현장 추가금 없이 진행합니다.</p>
         </details>
         <details>
-          <summary><span class="q">Q4</span><span>20평대 입주청소는 얼마인가요?</span><span class="sign" aria-hidden="true"></span></summary>
-          <p>방 개수로 정해지므로 20평대는 보통 투룸 33만 원이나 3룸 44만 원입니다. 같은 20평대라도 방이 몇 개인지에 따라 금액이 갈리므로, 상담할 때 방 개수만 알려 주시면 바로 안내드립니다.</p>
+          <summary><span class="q">Q4</span><span>20평 입주청소 비용은 얼마 정도인가요?</span><span class="sign" aria-hidden="true"></span></summary>
+          <p>20평대는 보통 투룸 33만 원 또는 3룸 44만 원입니다. 같은 20평대라도 방이 2개면 33만 원, 3개면 44만 원이므로 상담할 때 방 개수만 알려 주시면 바로 안내드립니다. 금액은 평수가 아니라 방 개수 기준입니다.</p>
         </details>
         <details>
-          <summary><span class="q">Q5</span><span>입주청소는 이사 며칠 전에 해야 하나요?</span><span class="sign" aria-hidden="true"></span></summary>
+          <summary><span class="q">Q5</span><span>입주청소 평균 비용은 얼마인가요?</span><span class="sign" aria-hidden="true"></span></summary>
+          <p>입주청소 비용은 평수가 아니라 방 개수로 먼저 정해집니다. 원룸 22만 원, 투룸 33만 원, 3룸 44만 원, 4룸 55만 원이고, 복층·사이청소는 한 단계 위 요금입니다. 현장 추가금 없이 안내한 금액으로 진행합니다.</p>
+        </details>
+        <details>
+          <summary><span class="q">Q6</span><span>17평 입주청소 비용은 얼마인가요?</span><span class="sign" aria-hidden="true"></span></summary>
+          <p>17평대는 보통 원룸 22만 원 또는 투룸 33만 원입니다. 같은 평수라도 방이 1개면 22만 원, 2개면 33만 원으로 금액은 방 개수 기준입니다. 상담에서 방 구조를 확인하면 금액이 바로 정해집니다.</p>
+        </details>
+        <details>
+          <summary><span class="q">Q7</span><span>30평대 입주청소 비용은 얼마인가요?</span><span class="sign" aria-hidden="true"></span></summary>
+          <p>30평대는 방이 3개면 3룸 44만 원, 방이 4개면 4룸 55만 원입니다. 복층·사이청소는 인원을 더 투입해 한 단계 위 요금으로 안내하고, 4룸 복층·사이는 구조를 확인한 뒤 별도로 안내합니다. 금액은 평수가 아니라 방 개수 기준입니다.</p>
+        </details>
+        <details>
+          <summary><span class="q">Q8</span><span>32평 아파트 입주청소 비용은 얼마인가요?</span><span class="sign" aria-hidden="true"></span></summary>
+          <p>32평은 보통 3룸 44만 원이고, 방이 4개면 4룸 55만 원입니다. 복층·사이청소는 한 단계 위 요금이고, 화장실 수와 베란다 구조는 상담에서 함께 확인합니다.</p>
+        </details>
+        <details>
+          <summary><span class="q">Q9</span><span>입주청소 평당 비용은 어떻게 되나요?</span><span class="sign" aria-hidden="true"></span></summary>
+          <p>아이숨클린은 평당 단가를 곱하지 않고 방 개수 정찰제를 씁니다. 원룸 22만 원, 투룸 33만 원, 3룸 44만 원, 4룸 55만 원이며, 평수가 아니라 방 개수로 금액이 정해집니다.</p>
+        </details>
+        <details>
+          <summary><span class="q">Q10</span><span>입주청소는 이사 며칠 전에 해야 하나요?</span><span class="sign" aria-hidden="true"></span></summary>
           <p>짐을 넣기 전에 끝나야 하므로 이사 전날이나 이사 당일 이사 시작 전이 일반적입니다. 이사 일정이 당겨지거나 짐 반출이 늦어지면 실제 작업 시간이 줄어들기 때문에, 날짜가 정해지는 즉시 예약하시는 편이 안전합니다. 현장은 100% 예약제로 운영합니다.</p>
         </details>
         <details>
-          <summary><span class="q">Q6</span><span>정찰제와 평당 가격은 무엇이 다른가요?</span><span class="sign" aria-hidden="true"></span></summary>
-          <p>정찰제는 방 개수로 금액을 먼저 정하고 그 금액으로 진행하는 방식입니다. 평당 가격은 면적에 단가를 곱하는 방식이라 현장 상태에 따라 금액이 달라질 수 있습니다. 아이숨클린은 방 개수 정찰제로 상담할 때 안내한 금액에 현장 추가금 없이 진행합니다.</p>
-        </details>
-        <details>
-          <summary><span class="q">Q7</span><span>현장 추가금이 붙는 경우가 있나요?</span><span class="sign" aria-hidden="true"></span></summary>
+          <summary><span class="q">Q11</span><span>현장 추가금이 붙는 경우가 있나요?</span><span class="sign" aria-hidden="true"></span></summary>
           <p>상담에서 안내한 금액에 현장 추가금은 없습니다. 에어컨 분해 청소처럼 기본 포함 범위 밖의 작업은 상담 단계에서 따로 안내드리고, 심한 곰팡이·니코틴처럼 상태를 봐야 하는 경우도 작업 전에 먼저 말씀드립니다.</p>
         </details>
         <details>
-          <summary><span class="q">Q8</span><span>청소 전에 전기·수도·폐기물은 어떻게 준비하나요?</span><span class="sign" aria-hidden="true"></span></summary>
+          <summary><span class="q">Q12</span><span>청소 전에 전기·수도·폐기물은 어떻게 준비하나요?</span><span class="sign" aria-hidden="true"></span></summary>
           <p>전기와 수도는 청소 날까지 개통해 두시고, 이삿짐과 폐기물은 작업 시작 전에 빼 두세요. 대형 폐기물은 지자체 신고와 스티커가 필요합니다. 공동현관 출입 방법과 주차 가능 여부를 미리 알려 주시면 시작 시간이 늦어지지 않습니다.</p>
         </details>
         </div>
@@ -724,7 +845,7 @@
 
   <section class="sec sec--ivory">
     <div class="wrap">
-      <p class="sec-no">06 / MORE</p>
+      <p class="sec-no">07 / MORE</p>
       <h2>이어서 보시면 좋은 페이지</h2>
       <p class="prose">금액표와 실제 현장 기록, 지역별 안내입니다.</p>
       <div class="rel">
@@ -749,7 +870,7 @@
 
   <section class="sec sec--dark" id="contact">
     <div class="wrap">
-      <p class="sec-no">07 / CONTACT</p>
+      <p class="sec-no">08 / CONTACT</p>
       <h2>상담 및 예약</h2>
       <div class="prose">
         <p>지역과 방 구조, 희망 날짜만 알려 주시면 정찰 금액과 가능한 날짜를 함께 안내드립니다. 서울·경기 전역에서 진행합니다.</p>

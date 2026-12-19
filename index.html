@@ -632,6 +632,14 @@
     font-weight:650;letter-spacing:-0.02em;color:var(--gold-lt);
     word-break:keep-all;
   }
+  .hero-price{
+    display:inline-block;margin-top:10px;padding:6px 12px 7px;
+    border:1px solid rgba(194,155,87,.38);border-radius:2px;
+    background:rgba(194,155,87,.08);
+    font-family:var(--mono);font-weight:600;
+    font-size:clamp(14px,3.9vw,17px);line-height:1.45;letter-spacing:-.01em;
+    color:var(--gold-lt);word-break:keep-all;
+  }
   .hero-copyline{
     margin-top:14px;max-width:28em;
     font-size:clamp(14.5px,3.7vw,17px);line-height:1.75;color:#C9C3B8;
@@ -1267,8 +1275,9 @@
     .inc:nth-child(even){padding-left:34px}
     .inc:last-child{grid-column:1 / -1;padding-right:0;border-right:0}
     .inc:last-child .inc-list{grid-template-columns:1fr 1fr;column-gap:34px;row-gap:4px}
-    .hero-actions{grid-auto-flow:column;grid-auto-columns:max-content;justify-content:start}
-    .hero-actions .btn{padding:0 30px;min-width:200px}
+    .hero-actions{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .hero-actions .btn{padding:0 18px;min-width:0}
+    .hero-actions .btn--gold{grid-column:1 / -1}
     .closing .btn-row{grid-auto-flow:column;grid-auto-columns:max-content;justify-content:start}
     .closing .btn-row .btn{padding:0 30px;min-width:210px}
     .appliance{grid-template-columns:1.15fr .85fr;align-items:stretch}
@@ -1532,6 +1541,7 @@
           <p class="eyebrow">i-sum CLEAN</p>
           <h1>청소의 기준을 바꾸다.<span class="h1-key">아이숨클린 · 서울·경기 입주청소·이사청소·사이청소</span></h1>
           <p class="hero-em">정찰제 · 현장 추가금 없음</p>
+          <p class="hero-price">원룸 22 · 투룸 33 · 3룸 44 · 4룸 55만 원</p>
           <p class="hero-copyline">가격은 투명하게, 청소는 타협 없이.</p>
 
           <div class="hero-sig">
@@ -1549,16 +1559,15 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.4 3.6h2.3l1.5 3.8-1.9 1.3a11.3 11.3 0 0 0 5.3 5.3l1.3-1.9 3.8 1.5v2.3c0 1-.8 1.8-1.8 1.8A15.8 15.8 0 0 1 4.6 5.4c0-1 .8-1.8 1.8-1.8Z"/></svg>
               전화 상담 <span>010-3018-9441</span>
             </a>
+            <a class="btn btn--kakao" href="https://qr.kakao.com/talk/2yJcOZkTaX_BxhGBIvm._l5K7tE-" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.3c-4.6 0-8.3 3-8.3 6.8 0 2.3 1.4 4.4 3.6 5.6l-.9 3.4 3.7-2.3c.6.1 1.2.2 1.9.2 4.6 0 8.3-3.1 8.3-6.9S16.6 4.3 12 4.3Z"/></svg>
+              카카오톡 상담하기
+            </a>
             <a class="btn btn--ghost" href="sms:01030189441">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v11H9.3L4.6 20v-3.5H4z"/></svg>
               문자로 문의
             </a>
           </div>
-
-          <a class="hero-kakao" href="https://qr.kakao.com/talk/2yJcOZkTaX_BxhGBIvm._l5K7tE-" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.3c-4.6 0-8.3 3-8.3 6.8 0 2.3 1.4 4.4 3.6 5.6l-.9 3.4 3.7-2.3c.6.1 1.2.2 1.9.2 4.6 0 8.3-3.1 8.3-6.9S16.6 4.3 12 4.3Z"/></svg>
-            카카오톡으로 상담하기
-          </a>
         </div>
 
         <figure class="hero-photo">
@@ -1985,7 +1994,7 @@
               <span class="case-meta">경기 군포시 · 아파트 · 입주청소</span>
               <span class="case-name">군포 용호마을이편한세상 입주청소</span>
               <span class="case-sum">다음 날 입주 일정에 전기공사·장판 작업까지 겹친 현장입니다. 직영팀이 기존 곰팡이와 묵은때를 제거하고 입주 전 생활공간을 정리해 일정에 맞춰 마무리했습니다.</span>
-              <span class="case-tag">방 개수 정찰제 · 상담 안내 · 직영팀</span>
+              <span class="case-tag">3룸 44만 원 · 정찰제</span>
             </span>
           </a>
         </li>
@@ -1996,7 +2005,7 @@
               <span class="case-meta">경기 고양시 일산동구 · 복층 · 사이청소</span>
               <span class="case-name">일산 은행마을3단지 사이청소</span>
               <span class="case-sum">이사 일정이 갑자기 당겨져 오후 2시 입주에 맞춰야 했던 꼭대기층 복층 세대입니다. 4명이 복층 계단·다락 벽면과 창가의 곰팡이를 정리했고, 이사 후 다시 방문해 복층 시트지 제거와 외부 창문까지 마무리했습니다.</span>
-              <span class="case-tag">방 개수 정찰제 · 상담 안내 · 직영팀 4명</span>
+              <span class="case-tag">3룸 사이청소 55만 원 · 정찰제</span>
             </span>
           </a>
         </li>

@@ -354,6 +354,13 @@
 
   .hero{padding-bottom:clamp(26px,4vw,40px)}
   .list{margin:0;padding:0;list-style:none;display:grid;gap:14px}
+  .ba-link{display:grid;grid-template-columns:104px minmax(0,1fr);gap:14px;padding:12px;margin-bottom:14px;
+    background:linear-gradient(180deg,rgba(194,155,87,.18),rgba(194,155,87,.05));
+    border:1px solid rgba(140,106,46,.55);border-radius:2px;
+    transition:border-color .2s ease,transform .2s ease,box-shadow .2s ease}
+  .ba-link:hover{border-color:var(--gold);transform:translateY(-2px);box-shadow:0 18px 34px -28px rgba(26,24,20,.8)}
+  .ba-thumbs{display:grid;grid-template-columns:1fr 1fr;gap:3px;aspect-ratio:1.08;overflow:hidden;background:#1A1A20}
+  .ba-thumbs img{width:100%;height:100%;object-fit:cover;display:block}
   .card{display:grid;grid-template-columns:104px minmax(0,1fr);gap:14px;padding:12px;
     background:var(--card);border:1px solid var(--line-l);border-radius:2px;
     transition:border-color .2s ease,transform .2s ease,box-shadow .2s ease}
@@ -368,6 +375,7 @@
   .tag{margin-top:3px;font-family:var(--mono);font-size:11px;letter-spacing:.03em;color:#5D574C}
   @media (min-width:700px){
     .card{grid-template-columns:200px minmax(0,1fr);gap:18px;padding:14px}
+    .ba-link{grid-template-columns:200px minmax(0,1fr);gap:18px;padding:14px}
     .thumb img{aspect-ratio:4/3}
     .name{font-size:17px}
     .sum{font-size:14px;-webkit-line-clamp:2}
@@ -401,6 +409,16 @@
 
   <section class="sec sec--paper">
     <div class="wrap">
+      <a class="ba-link" href="/cases/before-after-points.html">
+        <span class="ba-thumbs"><img src="../images/cases/ba-aircon-filter-1-before.jpg" width="1200" height="900" alt="에어컨 필터 작업 전, 먼지가 쌓인 모습" loading="lazy"><img src="../images/cases/ba-aircon-filter-1-after.jpg" width="1200" height="900" alt="에어컨 필터 작업 후, 먼지를 씻어낸 모습" loading="lazy"></span>
+        <span class="body">
+          <span class="meta">BEFORE &amp; AFTER · 10곳</span>
+          <span class="name">실제 시공 포인트별 전·후 비교 (10곳)</span>
+          <span class="sum">에어컨 필터, 싱크대 배수구, 창틀 레일, 욕실 줄눈·실리콘 등 서울·경기 실제 현장 사진 10쌍을 전·후로 비교했습니다.</span>
+          <span class="tag">서울·경기 실제 현장 사진 · 10쌍</span>
+        </span>
+      </a>
+
       <ul class="list">
         <li>
           <a class="card" href="/cases/dobong-geukdong-apartment-interior.html">

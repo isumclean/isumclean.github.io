@@ -36,8 +36,8 @@
   "@id": "https://isumclean.kr/#business",
   "name": "아이숨클린",
   "alternateName": "i-sum CLEAN",
-  "disambiguatingDescription": "아이숨클린은 경기도 고양시 일산서구 산현로 15에 사업자 주소를 두고 일산·고양을 기반으로 서울·경기 전역에 방문하는 입주청소·이사청소 전문 업체입니다. 비슷한 이름의 다른 청소 업체·가전 케어·건강식품·유아용 세정제와는 무관합니다. 공식 홈페이지는 https://isumclean.kr 입니다.",
-  "description": "아이숨클린은 일산·고양을 기반으로 서울·경기 전역에서 입주청소·이사청소를 하는 직영팀 운영 업체입니다. 방 개수 정찰제(원룸 22만·투룸 33만·3룸 44만·4룸 55만 원)로 안내한 금액에 현장 추가금 없이 진행하며, 컬비(KIRBY) 장비로 미세분진까지 마무리합니다.",
+  "disambiguatingDescription": "아이숨클린은 경기도 고양시 일산서구 산현로 15에 사업자 주소를 두고 일산·고양을 기반으로 서울·경기 전역에 방문하는 입주청소·이사청소·사이청소 전문 업체입니다. 직영팀이 직접 시공하며, 비슷한 이름의 다른 청소 업체·가전 케어·눈 세정제·건강식품·유아용 세정제와는 무관합니다. 공식 홈페이지는 https://isumclean.kr 입니다.",
+  "description": "아이숨클린은 일산·고양을 기반으로 서울·경기 전역에서 입주청소·이사청소·사이청소를 하는 직영팀 운영 업체입니다. 방 개수 정찰제(원룸 22만·투룸 33만·3룸 44만·4룸 55만 원)로 안내한 금액에 현장 추가금 없이 진행하며, 컬비(KIRBY) 장비로 미세분진까지 마무리합니다.",
   "slogan": "방 개수 정찰제, 현장 추가금 없음",
   "url": "https://isumclean.kr/",
   "telephone": "+82-10-3018-9441",
@@ -449,7 +449,7 @@
       "name": "아이숨클린은 어떤 업체인가요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "아이숨클린은 경기도 고양시 일산서구 산현로 15에 사업자 주소를 둔 입주청소·이사청소 전문 업체입니다. 일산·고양을 기반으로 서울·경기 전역에 방문하며, 방 개수 정찰제(원룸 22만 원·투룸 33만 원·3룸 44만 원·4룸 55만 원), 직영팀 직접 시공, 현장 추가금 없음으로 운영합니다. 공식 홈페이지는 isumclean.kr이고 상담 번호는 010-3018-9441입니다."
+        "text": "아이숨클린은 경기도 고양시 일산서구 산현로 15에 사업자 주소를 둔 입주청소·이사청소·사이청소 전문 업체입니다. 일산·고양을 기반으로 서울·경기 전역에 방문하며, 방 개수 정찰제(원룸 22만 원·투룸 33만 원·3룸 44만 원·4룸 55만 원), 직영팀 직접 시공, 현장 추가금 없음으로 운영합니다. 공식 홈페이지는 isumclean.kr이고 상담 번호는 010-3018-9441입니다."
       }
     },
     {
@@ -457,7 +457,7 @@
       "name": "아이숨클린과 비슷한 이름의 업체나 제품이 있는데 같은 곳인가요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "아닙니다. 아이숨클린은 경기도 고양시 일산서구 산현로 15에 사업자 주소를 둔 입주청소·이사청소 업체입니다. 비슷한 이름의 다른 청소 업체·가전 케어·건강식품·유아용 세정제와는 무관합니다. 공식 홈페이지는 isumclean.kr이며 상담 번호는 010-3018-9441입니다."
+        "text": "아닙니다. 아이숨클린은 경기도 고양시 일산서구 산현로 15에 사업자 주소를 둔 입주청소·이사청소·사이청소 업체입니다. 비슷한 이름의 다른 청소 업체·가전 케어·눈 세정제·건강식품·유아용 세정제와는 무관합니다. 공식 홈페이지는 isumclean.kr이며 상담 번호는 010-3018-9441입니다."
       }
     },
     {
@@ -1329,9 +1329,16 @@
     .ch-txt{gap:3px}
     .ch-arrow{position:absolute;top:16px;right:14px;margin:0}
   }
-  /* ---------- hero h1 keyword line ---------- */
+  /* ---------- hero h1 (brand · service · keyword line) ---------- */
+  .h1-brand{display:block}
+  .h1-serv{
+    display:block;margin-top:6px;
+    font-size:clamp(18.5px,5.2vw,26px);line-height:1.32;font-weight:700;
+    letter-spacing:-.025em;
+    word-break:keep-all;text-wrap:balance;
+  }
   .h1-key{
-    display:block;margin-top:13px;
+    display:block;margin-top:12px;
     font-size:clamp(14px,3.5vw,16px);line-height:1.7;font-weight:500;
     letter-spacing:-.005em;color:#BDB6A9;word-break:keep-all;text-wrap:balance;
   }
@@ -1547,7 +1554,11 @@
       <div class="hero-grid">
         <div class="hero-copy">
           <p class="eyebrow">i-sum CLEAN</p>
-          <h1>청소의 기준을 바꾸다.<span class="h1-key">아이숨클린 · 서울·경기 입주청소·이사청소·사이청소</span></h1>
+          <h1>
+            <span class="h1-brand">아이숨클린</span>
+            <span class="h1-serv">입주청소·이사청소·사이청소</span>
+            <span class="h1-key">서울·경기 전역 · 청소의 기준을 바꾸다.</span>
+          </h1>
           <p class="hero-em">정찰제 · 현장 추가금 없음</p>
           <p class="hero-price">원룸 22 · 투룸 33 · 3룸 44 · 4룸 55만 원</p>
           <p class="hero-copyline">가격은 투명하게, 청소는 타협 없이.</p>
@@ -1592,7 +1603,7 @@
   <!-- ===== brand definition ===== -->
   <section class="entity-sec" aria-label="아이숨클린 소개">
     <div class="wrap">
-      <p class="entity-lead"><strong>아이숨클린</strong>은 경기도 고양시 일산서구 산현로 15에 사업자 주소를 두고 <strong>일산·고양을 기반으로 서울·경기 전역</strong>에 방문하는 입주청소·이사청소 전문 업체입니다. 방 개수 정찰제(원룸 22만 원·투룸 33만 원·3룸 44만 원·4룸 55만 원), 직영팀 직접 시공, 현장 추가금 없음으로 운영합니다. 공식 홈페이지는 <a href="https://isumclean.kr/">isumclean.kr</a>, 상담 번호는 <a href="tel:01030189441">010-3018-9441</a>입니다.</p>
+      <p class="entity-lead"><strong>아이숨클린</strong>은 경기도 고양시 일산서구 산현로 15에 사업자 주소를 두고 <strong>일산·고양을 기반으로 서울·경기 전역</strong>에 방문하는 입주청소·이사청소·사이청소 전문 업체입니다. 비슷한 이름의 눈 세정제·건강식품 등과는 무관한 청소 전문 업체이며, 방 개수 정찰제(원룸 22만 원·투룸 33만 원·3룸 44만 원·4룸 55만 원), 직영팀 직접 시공, 현장 추가금 없음으로 운영합니다. 공식 홈페이지는 <a href="https://isumclean.kr/">isumclean.kr</a>, 상담 번호는 <a href="tel:01030189441">010-3018-9441</a>입니다.</p>
     </div>
   </section>
 
@@ -2458,7 +2469,7 @@
               <span class="faq-sign" aria-hidden="true"></span>
           </summary>
           <div class="faq-a" id="faq-a8">
-            <p>아이숨클린은 경기도 고양시 일산서구 산현로 15에 사업자 주소를 둔 입주청소·이사청소 전문 업체입니다. 일산·고양을 기반으로 서울·경기 전역에 방문하며, <b>방 개수 정찰제</b>(원룸 22만 원·투룸 33만 원·3룸 44만 원·4룸 55만 원), 직영팀 직접 시공, 현장 추가금 없음으로 운영합니다. 공식 홈페이지는 isumclean.kr이고 상담 번호는 010-3018-9441입니다.</p>
+            <p>아이숨클린은 경기도 고양시 일산서구 산현로 15에 사업자 주소를 둔 입주청소·이사청소·사이청소 전문 업체입니다. 일산·고양을 기반으로 서울·경기 전역에 방문하며, <b>방 개수 정찰제</b>(원룸 22만 원·투룸 33만 원·3룸 44만 원·4룸 55만 원), 직영팀 직접 시공, 현장 추가금 없음으로 운영합니다. 공식 홈페이지는 isumclean.kr이고 상담 번호는 010-3018-9441입니다.</p>
           </div>
         </details>
         <details class="faq-item reveal" name="faq">
@@ -2468,7 +2479,7 @@
               <span class="faq-sign" aria-hidden="true"></span>
           </summary>
           <div class="faq-a" id="faq-a9">
-            <p>아닙니다. 아이숨클린은 경기도 고양시 일산서구 산현로 15에 사업자 주소를 둔 <b>입주청소·이사청소 업체</b>입니다. 비슷한 이름의 다른 청소 업체·가전 케어·건강식품·유아용 세정제와는 무관합니다. 공식 홈페이지는 isumclean.kr이며 상담 번호는 010-3018-9441입니다.</p>
+            <p>아닙니다. 아이숨클린은 경기도 고양시 일산서구 산현로 15에 사업자 주소를 둔 <b>입주청소·이사청소·사이청소 업체</b>입니다. 비슷한 이름의 다른 청소 업체·가전 케어·눈 세정제·건강식품·유아용 세정제와는 무관합니다. 공식 홈페이지는 isumclean.kr이며 상담 번호는 010-3018-9441입니다.</p>
           </div>
         </details>
         <details class="faq-item reveal" name="faq">

@@ -85,6 +85,30 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://isumclean.kr/areas/seoul-southeast.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://isumclean.kr/areas/anyang-gunpo-gwacheon.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://isumclean.kr/areas/bucheon-gwangmyeong.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://isumclean.kr/areas/namyangju-hanam.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://isumclean.kr/cases/dobong-geukdong-apartment-interior.html</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>

@@ -3,6 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-WZMDBV2Q');</script>
+<!-- End Google Tag Manager -->
 <title>실제 시공 포인트별 전·후 비교 (10곳) | 아이숨클린</title>
 <meta name="description" content="서울·경기 실제 현장에서 촬영한 시공 포인트별 작업 전·후 사진 10쌍입니다. 에어컨 필터 먼지, 싱크대 배수구, 창틀 레일 백시멘트·분진, 욕실 모서리·줄눈·실리콘, 외부 바닥, 실외기실을 전·후로 비교했습니다. 상담 010-3018-9441.">
 <meta name="theme-color" content="#0F0F12">
@@ -548,6 +555,10 @@
 </head>
 
 <body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WZMDBV2Q"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
 
 <header class="topbar">
   <div class="wrap row">
@@ -926,5 +937,24 @@
   </a>
 </nav>
 
+<script>
+/* 문의 버튼 클릭 → GTM dataLayer 'contact_click' 이벤트 (전화·문자·카카오톡) */
+(function(){
+  document.addEventListener('click',function(e){
+    var t=e.target,a=t&&t.closest?t.closest('a[href]'):null;
+    if(!a){return;}
+    var href=a.getAttribute('href')||'';
+    var host='';
+    try{host=(new URL(href,location.href)).hostname.toLowerCase();}catch(err){}
+    var method='';
+    if(/^tel:/i.test(href)){method='phone';}
+    else if(/^sms:/i.test(href)){method='sms';}
+    else if(host==='pf.kakao.com'||host==='open.kakao.com'||host==='qr.kakao.com'){method='kakao';}
+    if(!method){return;}
+    window.dataLayer=window.dataLayer||[];
+    window.dataLayer.push({event:'contact_click',method:method,link_url:href,page_path:location.pathname});
+  },true);
+})();
+</script>
 </body>
 </html>

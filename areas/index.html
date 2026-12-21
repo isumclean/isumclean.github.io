@@ -3,6 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-WZMDBV2Q');</script>
+<!-- End Google Tag Manager -->
 <title>지역별 안내 | 아이숨클린 입주청소·이사청소 (일산·고양 · 파주 · 김포 · 서울 · 경기 남부)</title>
 <meta name="description" content="일산·고양, 파주·운정, 김포, 서울, 서울 은평·마포·서대문, 서울 강남·서초·송파, 서울 강서·양천·금천, 성남·분당·판교, 서울 송파·강동·광진, 안양·군포·과천, 부천·광명, 남양주·하남의 입주청소·이사청소 안내와 지역별 실제 작업 사례. 방 개수 정찰제 원룸 22만~4룸 55만, 직영팀 시공. 상담 010-3018-9441.">
 <meta name="theme-color" content="#0F0F12">
@@ -545,6 +552,10 @@
 </head>
 
 <body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WZMDBV2Q"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
 
 <header class="topbar">
   <div class="wrap row">
@@ -900,5 +911,24 @@
   </a>
 </nav>
 
+<script>
+/* 문의 버튼 클릭 → GTM dataLayer 'contact_click' 이벤트 (전화·문자·카카오톡) */
+(function(){
+  document.addEventListener('click',function(e){
+    var t=e.target,a=t&&t.closest?t.closest('a[href]'):null;
+    if(!a){return;}
+    var href=a.getAttribute('href')||'';
+    var host='';
+    try{host=(new URL(href,location.href)).hostname.toLowerCase();}catch(err){}
+    var method='';
+    if(/^tel:/i.test(href)){method='phone';}
+    else if(/^sms:/i.test(href)){method='sms';}
+    else if(host==='pf.kakao.com'||host==='open.kakao.com'||host==='qr.kakao.com'){method='kakao';}
+    if(!method){return;}
+    window.dataLayer=window.dataLayer||[];
+    window.dataLayer.push({event:'contact_click',method:method,link_url:href,page_path:location.pathname});
+  },true);
+})();
+</script>
 </body>
 </html>

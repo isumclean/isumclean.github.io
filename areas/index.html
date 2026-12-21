@@ -475,7 +475,7 @@
 
   /* 8개 권역 생활권·추천 대상 비교표 */
   .cmp{margin-top:20px;border:1px solid rgba(140,106,46,.26);background:rgba(255,253,248,.75);border-radius:2px;overflow:hidden}
-  .cmp caption{padding:11px 14px;text-align:left;font-family:var(--mono);font-size:10.2px;letter-spacing:.12em;color:var(--gold-dp);border-bottom:1px dashed rgba(140,106,46,.3)}
+  .cmp caption{display:block;width:100%;padding:11px 14px;text-align:left;font-family:var(--mono);font-size:10.2px;letter-spacing:.12em;color:var(--gold-dp);border-bottom:1px dashed rgba(140,106,46,.3)}
   .cmp table{width:100%;border-collapse:collapse;font-size:13.4px}
   .cmp th,.cmp td{padding:11px 12px;text-align:left;border-bottom:1px solid rgba(26,24,20,.08);vertical-align:top;word-break:keep-all;line-height:1.62}
   .cmp thead th{font-family:var(--mono);font-size:10.2px;font-weight:500;letter-spacing:.08em;color:#8A8175;white-space:nowrap}
@@ -489,6 +489,7 @@
   @media (max-width:640px){
     .cmp thead{display:none}
     .cmp table,.cmp tbody,.cmp tr,.cmp th,.cmp td{display:block;width:100%}
+    .cmp caption{display:block;width:100%}
     .cmp tr{padding:13px 14px;border-bottom:1px solid rgba(26,24,20,.12)}
     .cmp tr:last-child{border-bottom:0}
     .cmp tbody th,.cmp tbody td{border:0;padding:2px 0}

@@ -1327,6 +1327,48 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   }
   .rv-note a{color:var(--gold-lt);border-bottom:1px solid rgba(227,200,148,.3)}
 
+  /* ---------- volunteer (사회공헌 · 기술봉사) ---------- */
+  .vol-sec{background:var(--ivory);position:relative;overflow:hidden}
+  .vol-list{margin:clamp(24px,4.4vw,36px) 0 0;padding:0;list-style:none;display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+  .vol{min-width:0}
+  .vol-card{
+    min-width:0;height:100%;display:grid;align-content:start;gap:16px;
+    padding:22px 20px 20px;
+    background:var(--card);border:1px solid var(--line-l);border-radius:2px;
+    box-shadow:0 18px 34px -32px rgba(26,24,20,.45);
+  }
+  .vol-head{display:grid;gap:7px}
+  .vol-date{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.10em;color:var(--gold-dp);
+  }
+  .vol-date::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--gold);flex:none}
+  .vol-title{font-size:18.5px;line-height:1.42;font-weight:700;letter-spacing:-.022em;color:var(--t-l);word-break:keep-all}
+  .vol-desc{font-size:14.2px;line-height:1.82;color:var(--t-lm);word-break:keep-all}
+  .vol-facts{margin:0;display:grid;gap:9px;padding-top:14px;border-top:1px solid var(--line-l)}
+  .vol-facts div{display:grid;gap:3px}
+  .vol-facts dt{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--gold-dp);padding-top:2px}
+  .vol-facts dd{margin:0;font-size:13.4px;line-height:1.74;color:var(--t-l);word-break:keep-all;overflow-wrap:anywhere}
+  .vol-photos{margin:0;padding:0;list-style:none;min-width:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .vol-shot{position:relative;margin:0;min-width:0;display:grid;gap:6px;align-content:start}
+  .vol-pic{display:block;overflow:hidden;border-radius:2px;background:#101014}
+  .vol-shot img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+  .vol-shot .ba-tag{top:8px;left:8px}
+  .vol-shot.is-after .ba-tag{background:var(--gold);color:#1B1508}
+  .vol-cap{font-size:11.6px;line-height:1.5;color:var(--t-lm);word-break:keep-all}
+  .vol-split{display:grid;gap:14px;min-width:0}
+  .vol-split-body{display:grid;gap:12px;align-content:center;min-width:0}
+  .vol-split .vol-shot img{aspect-ratio:4/3}
+  .vol-more{margin:0}
+  .vol-link{
+    display:inline-flex;align-items:center;gap:6px;
+    font-size:13px;font-weight:650;color:var(--gold-dp);
+    border-bottom:1px solid rgba(140,106,46,.4);padding-bottom:1px;word-break:keep-all;
+  }
+  .vol-link span{font-family:var(--mono);font-size:11.5px}
+  .vol-link:hover{border-bottom-color:var(--gold)}
+  .vol-note{margin-top:14px;font-size:11.8px;line-height:1.74;color:var(--t-lm);word-break:keep-all}
+
   /* ---------- closing ---------- */
   .closing{background:var(--ink);color:var(--t-d);text-align:left;position:relative;overflow:hidden}
   .closing::before{
@@ -1437,6 +1479,13 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .rv-google-note{margin-top:-12px;text-align:right}
     .rv-list{grid-template-columns:1fr 1fr}
     .rv-quote p{font-size:14.4px}
+    .vol-card{padding:26px 26px 24px;gap:18px}
+    .vol-title{font-size:20px}
+    .vol-facts div{grid-template-columns:96px minmax(0,1fr);gap:12px}
+    .vol-facts dt{padding-top:3px}
+    .vol-photos{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+    .vol-split{grid-template-columns:minmax(0,.6fr) minmax(0,1fr);gap:24px;align-items:center}
+    .vol-split .vol-shot img{aspect-ratio:4/5}
   }
   @media (min-width:900px){
     .hero{padding-top:34px;padding-bottom:clamp(64px,7vw,96px)}
@@ -1621,6 +1670,15 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .rv>li,.rv-list>li{flex:0 0 85%}
     .rv{padding:15px 14px 13px;gap:10px}
     .rv-note{margin-top:12px;font-size:11.2px}
+    .vol-card{padding:17px 14px 16px;gap:13px}
+    .vol-title{font-size:17px}
+    .vol-desc{font-size:13.6px;line-height:1.78}
+    .vol-facts{padding-top:12px;gap:8px}
+    .vol-facts dd{font-size:12.8px;line-height:1.7}
+    .vol-photos{gap:6px}
+    .vol-cap{font-size:10.8px}
+    .vol-link{font-size:12.4px}
+    .vol-note{margin-top:12px;font-size:11px}
 
     .faq{margin-top:20px}
     .faq-q{padding:15px 0}
@@ -2604,11 +2662,100 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
   </section>
 
-  <!-- ===== 08 faq ===== -->
+  <!-- ===== 08 volunteer (사회공헌 · 기술봉사) ===== -->
+  <section class="sec sec--ivory vol-sec" id="volunteer">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="sec-no">08 / VOLUNTEER</p>
+        <h2>사회공헌 · 기술봉사</h2>
+        <p class="sec-lead">아이숨클린이 함께한 봉사 기록 두 건입니다. 함께한 곳과 맡은 작업만 아이숨클린 네이버 블로그 원문 그대로 적었습니다.</p>
+      </div>
+
+      <ol class="vol-list">
+        <li class="vol reveal">
+          <article class="vol-card">
+            <header class="vol-head">
+              <p class="vol-date">2026.12.23~24</p>
+              <h3 class="vol-title">서울SOS어린이마을 인테리어 기술봉사</h3>
+            </header>
+            <p class="vol-desc">크리스마스이브를 앞두고 서울SOS어린이마을에서 진행된 인테리어 기술봉사에 다녀왔습니다. 각자 현장에서 오래 해 온 기술로 한 공간을 함께 손보는 자리였습니다.</p>
+            <dl class="vol-facts">
+              <div>
+                <dt>함께한 팀</dt>
+                <dd>구정마루 레이어스 필름 · 이음 인테리어 필름 · 파비인테리어(목공 작업 포함) · 백봉주 인테리어 필름학원 · 마루팀(마루 보수) · 청소·케어 팀 아이숨클린 × 하우스케어 × MS클린 · 유튜버 겸 방송인 원지님(처음부터 끝까지 함께 작업)</dd>
+              </div>
+              <div>
+                <dt>아이숨클린 작업</dt>
+                <dd>곰팡이 제거 · 깨진 타일 및 줄눈 보수 · 피톤치드 연무 시공 · 현장 주변 정리</dd>
+              </div>
+            </dl>
+            <ul class="vol-photos">
+              <li class="vol-shot">
+                <picture class="vol-pic">
+                  <source srcset="assets/volunteer/sos-village-fogging.webp" type="image/webp">
+                  <img src="assets/volunteer/sos-village-fogging.jpg" width="760" height="950" alt="서울SOS어린이마을에서 아이숨클린 조끼를 입은 직원이 피톤치드 연무를 시공하는 모습" loading="lazy">
+                </picture>
+                <p class="vol-cap">피톤치드 연무 시공</p>
+              </li>
+              <li class="vol-shot">
+                <picture class="vol-pic">
+                  <source srcset="assets/volunteer/sos-village-tile-grout.webp" type="image/webp">
+                  <img src="assets/volunteer/sos-village-tile-grout.jpg" width="760" height="950" alt="깨진 타일과 줄눈을 보수하는 작업 모습" loading="lazy">
+                </picture>
+                <p class="vol-cap">깨진 타일 · 줄눈 보수</p>
+              </li>
+              <li class="vol-shot">
+                <picture class="vol-pic">
+                  <source srcset="assets/volunteer/sos-village-window-before.webp" type="image/webp">
+                  <img src="assets/volunteer/sos-village-window-before.jpg" width="760" height="950" alt="서울SOS어린이마을 창문 실리콘에 낀 검은 곰팡이 (제거 전)" loading="lazy">
+                </picture>
+                <span class="ba-tag">전</span>
+                <p class="vol-cap">창문 실리콘 곰팡이 제거</p>
+              </li>
+              <li class="vol-shot is-after">
+                <picture class="vol-pic">
+                  <source srcset="assets/volunteer/sos-village-window-after.webp" type="image/webp">
+                  <img src="assets/volunteer/sos-village-window-after.jpg" width="760" height="950" alt="곰팡이를 제거한 같은 창문 실리콘 (제거 후)" loading="lazy">
+                </picture>
+                <span class="ba-tag">후</span>
+                <p class="vol-cap">창문 실리콘 곰팡이 제거</p>
+              </li>
+            </ul>
+            <p class="vol-more"><a class="vol-link" href="https://blog.naver.com/i-sum_/224529652127" target="_blank" rel="noopener">서울SOS어린이마을 기술봉사 블로그 원문 보기<span aria-hidden="true">→</span></a></p>
+          </article>
+        </li>
+        <li class="vol reveal">
+          <article class="vol-card">
+            <header class="vol-head">
+              <p class="vol-date">2026.08.23 기록</p>
+              <h3 class="vol-title">무료급식소 청소 봉사</h3>
+            </header>
+            <div class="vol-split">
+              <figure class="vol-shot">
+                <picture class="vol-pic">
+                  <source srcset="assets/volunteer/free-meal-kitchen.webp" type="image/webp">
+                  <img src="assets/volunteer/free-meal-kitchen.jpg" width="760" height="950" alt="무료급식소 주방 (블로그 원문 사진)" loading="lazy">
+                </picture>
+                <figcaption class="vol-cap">무료급식소 주방</figcaption>
+              </figure>
+              <div class="vol-split-body">
+                <p class="vol-desc">여러 청소업체 대표님들과 협업하여 무료급식소의 주방, 바닥, 화장실 등 손이 많이 가는 구역을 나눠 청소하고 노하우를 공유했습니다.</p>
+                <p class="vol-more"><a class="vol-link" href="https://blog.naver.com/i-sum_/224387627401" target="_blank" rel="noopener">무료급식소 청소 봉사 블로그 원문 보기<span aria-hidden="true">→</span></a></p>
+              </div>
+            </div>
+          </article>
+        </li>
+      </ol>
+
+      <p class="vol-note reveal">※ 두 기록의 날짜와 내용은 아이숨클린 네이버 블로그 원문을 기준으로 적었습니다. 2026.08.23 기록은 블로그 글의 발행일 기준입니다.</p>
+    </div>
+  </section>
+
+  <!-- ===== 09 faq ===== -->
   <section class="sec sec--paper" id="faq">
     <div class="wrap">
       <div class="sec-head reveal">
-        <p class="sec-no">08 / FAQ</p>
+        <p class="sec-no">09 / FAQ</p>
         <h2>자주 묻는 질문</h2>
         <p class="sec-lead">상담 전에 가장 많이 물으시는 열여섯 가지입니다.</p>
       </div>
@@ -2791,10 +2938,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
   </section>
 
-  <!-- ===== 09 channels ===== -->
+  <!-- ===== 10 channels ===== -->
   <section class="sec channels" id="channels">
     <div class="wrap">
-      <p class="sec-no reveal">09 / CHANNELS</p>
+      <p class="sec-no reveal">10 / CHANNELS</p>
       <h2 class="reveal">아이숨클린 공식 채널</h2>
       <p class="ch-lead reveal">현장 사진과 후기는 채널마다 조금씩 다르게 올라갑니다. 맨 위 카카오톡에서는 바로 상담하실 수 있고, 이어지는 여섯 곳이 아이숨클린이 직접 운영하는 공식 채널입니다.</p>
 
@@ -2875,10 +3022,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
   </section>
 
-  <!-- ===== 07 closing ===== -->
+  <!-- ===== 11 closing ===== -->
   <section class="sec closing" id="contact">
     <div class="wrap">
-      <p class="sec-no reveal">10 / CONTACT</p>
+      <p class="sec-no reveal">11 / CONTACT</p>
       <h2 class="reveal">상담 및 예약</h2>
       <p class="reveal">서울·경기 전역에서 진행합니다. 지역과 방 구조만 알려 주시면 금액은 바로 나옵니다.</p>
 

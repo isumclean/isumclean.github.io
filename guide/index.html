@@ -300,11 +300,21 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     letter-spacing:-0.028em;color:#FBF7EF;word-break:keep-all;text-wrap:balance}
   .hero-lead{margin-top:16px;max-width:34em;font-size:clamp(14.5px,3.6vw,16.5px);line-height:1.8;color:#C4BDB1;word-break:keep-all}
   .chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:20px}
+  .chips:has(> span.chip){gap:6px 14px}
   .chip{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border:1px solid rgba(194,155,87,.38);
     border-radius:2px;font-size:12px;font-weight:500;color:#E0D8C8}
   .chip::before{content:"";width:4px;height:4px;background:var(--gold);border-radius:50%;flex:none}
   .chip--gold{border-color:rgba(227,200,148,.6);color:#171410;background:linear-gradient(180deg,#E7CFA0,#C8A25E);font-weight:650}
   .chip--gold::before{background:#171410}
+  /* 2026-12-29 비클릭 <span class="chip"> 전용 — 버튼이 아닌 에디토리얼 메타 배지 (a.chip 버튼 스타일은 위 규칙 그대로 유지) */
+  span.chip{display:inline-flex;align-items:center;gap:7px;padding:0;border:0;border-radius:0;
+    background:transparent;box-shadow:none;font-size:12.5px;font-weight:500;line-height:1.55;
+    letter-spacing:-.005em;color:#D2CABB;cursor:default}
+  span.chip::before{content:"";width:4px;height:4px;background:var(--gold);border-radius:50%;flex:none;opacity:.95}
+  span.chip--gold{border:0;border-radius:0;padding:0 0 3px;background-color:transparent;color:var(--gold-lt);font-weight:650;
+    background-image:linear-gradient(90deg,rgba(227,200,148,.62),rgba(227,200,148,.62));
+    background-repeat:no-repeat;background-size:calc(100% - 11px) 1px;background-position:11px 100%}
+  span.chip--gold::before{background:var(--gold-lt);opacity:1}
   .hero-figure{margin-top:clamp(26px,5vw,38px);position:relative;padding:7px;border:1px solid rgba(194,155,87,.42);background:rgba(255,255,255,.02)}
   .hero-figure::after{content:"";position:absolute;right:-1px;top:-1px;width:24px;height:24px;border-top:2px solid var(--gold);border-right:2px solid var(--gold)}
   .hero-figure img{width:100%;aspect-ratio:4/3;object-fit:cover}

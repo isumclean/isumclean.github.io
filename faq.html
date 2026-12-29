@@ -321,6 +321,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     background:linear-gradient(180deg,rgba(201,163,91,.26),rgba(201,163,91,.1));
   }
   .chip.is-about .chip-l{color:var(--gold-lt)}
+  .chip[aria-current="page"]{
+    border-color:rgba(233,212,166,.68);
+    background:linear-gradient(180deg,rgba(201,163,91,.30),rgba(201,163,91,.12));
+    box-shadow:inset 0 0 0 1px rgba(233,212,166,.16);
+  }
+  .chip[aria-current="page"] .chip-l{color:#F4E5C0}
 
   /* ============ HERO ============ */
   .hero{
@@ -855,7 +861,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   <nav class="subnav" id="subnav" aria-label="주요 메뉴">
     <div class="subnav-track" id="subnavTrack">
-      <a class="chip is-about" href="https://isumclean.kr/about.html" aria-label="아이숨클린 — 업체 소개 · 네 가지 약속 · 공식 연결 계정">
+      <a class="chip" href="https://isumclean.kr/about.html" aria-label="아이숨클린 — 업체 소개 · 네 가지 약속 · 공식 연결 계정">
         <span class="chip-l">아이숨클린</span>
       </a>
       <a class="chip" href="https://isumclean.kr/price/" aria-label="요금표 — 방 개수 정찰제 가격 안내">

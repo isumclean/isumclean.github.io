@@ -553,6 +553,23 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .cmp tbody td::before{content:attr(data-label);display:block;margin-top:8px;font-family:var(--mono);font-size:9.8px;letter-spacing:.10em;color:#8A8175}
   }
 
+  /* 직영팀 확인 5가지 방법 배너 (/guide/direct-team.html) */
+  .promo{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 14px;align-items:center;
+    margin:0 0 clamp(28px,5vw,44px);padding:16px 16px;
+    background:linear-gradient(180deg,rgba(194,155,87,.16),rgba(194,155,87,.07));
+    border:1px solid rgba(140,106,46,.42);border-left:3px solid var(--gold);border-radius:2px;
+    transition:border-color .2s ease,transform .2s ease}
+  .promo:hover{border-color:var(--gold);transform:translateY(-2px)}
+  .promo .k{grid-column:1;font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--gold-dp)}
+  .promo .t{grid-column:1;font-size:15.5px;font-weight:700;letter-spacing:-.02em;color:var(--t-l);word-break:keep-all}
+  .promo .s{grid-column:1;font-size:12.8px;line-height:1.7;color:var(--t-lm);word-break:keep-all}
+  .promo .go{grid-column:2;grid-row:1 / span 3;display:inline-flex;align-items:center;gap:4px;
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;color:var(--gold-dp);white-space:nowrap}
+  .promo .go svg{width:14px;height:14px;display:block}
+  @media (max-width:480px){
+    .promo .go{grid-column:1;grid-row:auto;justify-self:start;margin-top:2px}
+  }
+
   /* ---------- 직영팀 확인 페이지 전용 ---------- */
   .promo-note{margin-top:22px}
   .stats{margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -674,7 +691,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="stat"><span class="n">20.5%</span><span class="t">추가 비용 요구</span><span class="s">청소서비스 피해구제 주요 유형 2위 · 244건</span></div>
         <div class="stat"><span class="n">15.0%</span><span class="t">가재도구 파손·분실</span><span class="s">청소서비스 피해구제 주요 유형 · 179건</span></div>
         </div>
-        <p class="stats-src">출처: 한국소비자원 2026.07 보도자료(청소·하수도위생 서비스 소비자 피해주의보, 2023년~2026년 1분기 청소서비스 피해구제 1,066건 분석) · 인천일보 2026.09 보도</p>
+        <p class="stats-src">출처: 한국소비자원 2026.07 보도자료(청소·하수도위생 서비스 소비자 피해주의보, 2023년~2026년 1분기 접수 피해구제 1,204건 분석) · 인천일보 2026.09 보도</p>
         <div class="note promo-note" id="quick-answer">
           <b>한 줄 요약</b>
           계약 전에는 카카오톡·문자로 “당일 방문하는 분이 귀사 소속 직영팀인가요, 외부 협력팀인가요?”라고 물어 답변을 남기고, 상담 상호·국세청 홈택스 사업자상태 조회 상호·예약금 입금 계좌 예금주(3종 명의)와 실제 시공 기록을 확인하세요. 당일 현장에서는 명함·유니폼 로고에 적힌 업체명이 계약한 상호와 같은지 확인합니다.

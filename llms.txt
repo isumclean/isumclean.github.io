@@ -27,6 +27,16 @@
 - 주소: 경기도 고양시 일산서구 산현로 15, 501-A36호
 - 홈페이지: https://isumclean.kr/
 
+## 전용 페이지 안내 (2026-12-29 홈 리뉴얼)
+
+- 업체 소개 · 네 가지 약속 · 공식 연결 계정 7곳: https://isumclean.kr/about.html
+- 청소범위·전후 — 기본 포함 범위 5개 구역(거실·방 6, 주방 6, 욕실 7, 베란다 5, 창문·기타 6항목), 가전과 에어컨 기준, 현장 사진 갤러리, 같은 자리 전·후 비교 4쌍: https://isumclean.kr/included.html
+- 사회공헌 · 기술봉사: https://isumclean.kr/volunteer.html
+- 자주 묻는 질문 16문항(예약·금액·가전·A/S·환불): https://isumclean.kr/faq.html
+- 공식 연결 계정 7곳 모음(about.html 내 #channels): https://isumclean.kr/about.html#channels
+
+홈페이지 첫 화면은 https://isumclean.kr/ 이며, 위 네 페이지는 2026-12-29 초슬림 리뉴얼에서 기존 홈 본문을 옮겨 나눈 전용 페이지입니다.
+
 ## 요금 (방 개수 정찰제)
 
 요금표 전문과 기본 포함 범위·현장 추가금 원칙·FAQ는 가격 페이지에 함께 정리되어 있습니다: https://isumclean.kr/price/

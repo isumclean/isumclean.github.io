@@ -542,6 +542,63 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 }
 </script>
 
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "입주청소·이사청소·사이청소 정찰제 가격은 얼마인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "기본 요금은 원룸 22만 원, 투룸 33만 원, 3룸 44만 원, 4룸 55만 원입니다. 복층·사이청소는 인원을 더 투입해 같은 품질을 유지해야 해서 한 단계 위 요금입니다. 원룸 33만 원, 투룸 44만 원, 3룸 55만 원, 4룸 66만 원입니다. 서울·경기·인천 전 지역이 같은 방 개수 정찰제이고, 현장 추가금 없이 안내한 금액으로 진행합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "서울·경기·인천 출장비나 현장 추가금이 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 아이숨클린은 서울·경기·인천 전 지역 별도 출장비 없이 방 개수 정찰제로 동일하게 방문합니다. 원룸 22만 원, 투룸 33만 원, 3룸 44만 원, 4룸 55만 원이고 현장 추가금 없이 안내한 금액으로 진행합니다. 상담 010-3018-9441."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "하청 없이 직영팀이 직접 시공하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. 아이숨클린은 하청·재위탁 없는 직영팀이 직접 시공하며, 현재 모든 현장 대표 직접 참여·최종 검수로 진행합니다. 계약 전에 직영팀인지 확인하는 방법은 직영팀 확인 가이드에 정리했습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "가전과 에어컨도 포함되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "원룸·오피스텔은 기본 가전 내부까지 포함입니다. 투룸 이상은 현장에 가전이 있으면 동일한 기준으로 진행합니다. 에어컨 필터 청소는 기본이고, 분해 청소는 별도 상담입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "A/S 및 예약금·취소·환불 기준은 어떻게 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A/S는 현장 검수 즉시 보완하고, 시공일 포함 3일 이내 사진·영상으로 접수해 주시면 재방문해 보완합니다. 예약금은 총 금액의 10%이고, 3일 전까지 100% 환불 · 2일 전 50% 환불 · 전일·당일 환불 불가입니다. 업체 사정으로 취소되면 100% 전액 환불합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "일산·고양 외 지역도 방문하나요? 상담 시간은 언제인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. 일산·고양을 기반으로 서울·경기·인천 전 지역에 방문합니다. 상담은 010-3018-9441로 매일 08:00~21:00 받으며, 현장은 예약제로 운영합니다."
+      }
+    }
+  ]
+}
+</script>
+
 <style>
   :root{
     --navy:#0A1220;
@@ -701,6 +758,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     color:#FCF8F0;word-break:keep-all;
   }
   .hero h1 em{font-style:normal;color:var(--gold-lt)}
+  .hero h1 .h1-top{display:block;margin-bottom:6px;font-size:12.6px;line-height:1.35;font-weight:700;letter-spacing:-.02em;color:var(--gold-lt);word-break:keep-all}
+  .hero h1 .h1-main{display:block}
+  .hero h1 .h1-sub{display:block;margin-top:6px;font-size:11.6px;line-height:1.4;font-weight:600;letter-spacing:-.015em;color:#C9C3B4;word-break:keep-all}
   .hero-keys{
     margin-top:9px;display:flex;flex-wrap:wrap;align-items:center;gap:2px 7px;
     font-size:12.4px;font-weight:700;color:#EFE9DB;letter-spacing:-.02em;line-height:1.4;
@@ -872,7 +932,25 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .rv-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:13px;flex-wrap:wrap}
   .rv-note{font-size:9.6px;color:#8B8474;letter-spacing:-.01em}
 
-  /* ---- 04 contact + channels + footer ---- */
+  /* ---- 04 faq ---- */
+  .faq{margin-top:14px;border-top:1px solid var(--line-l)}
+  .faq-item{border-bottom:1px solid var(--line-l)}
+  .faq-q{width:100%;display:flex;align-items:flex-start;gap:10px;padding:14px 0;text-align:left;line-height:1.5;cursor:pointer;list-style:none}
+  .faq-q::-webkit-details-marker{display:none}
+  .faq-q::marker{content:""}
+  .faq-q .n{flex:none;font-family:var(--mono);font-size:9.4px;color:var(--gold-dp);padding-top:3px;letter-spacing:.06em}
+  .faq-q .t{flex:1;font-size:13.4px;font-weight:700;letter-spacing:-.02em;color:var(--t-l);word-break:keep-all}
+  .faq-sign{position:relative;width:13px;height:13px;flex:none;margin-top:4px}
+  .faq-sign::before,.faq-sign::after{content:"";position:absolute;left:0;top:5.8px;width:13px;height:1.4px;background:var(--gold-dp);transition:transform .3s ease,background-color .3s}
+  .faq-sign::after{transform:rotate(90deg)}
+  .faq-item[open] .faq-sign::after{transform:rotate(0deg)}
+  .faq-item[open] .faq-sign::before,.faq-item[open] .faq-sign::after{background:var(--gold)}
+  .faq-a{display:block}
+  .faq-a p{padding:0 0 16px 27px;font-size:12.4px;line-height:1.8;color:var(--t-lm);word-break:keep-all}
+  .faq-a p b{color:var(--t-l);font-weight:700}
+  .faq-a p a{color:var(--gold-dp);border-bottom:1px solid rgba(138,103,44,.35);padding-bottom:1px}
+
+  /* ---- 05 contact + channels + footer ---- */
   .contact{
     position:relative;overflow:hidden;color:var(--t-d);
     background:
@@ -1043,6 +1121,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .hero-photo img{height:430px}
     .hero-copy{grid-column:1;grid-row:1}
     .hero h1{font-size:52px}
+    .hero h1 .h1-top{font-size:14.5px;margin-bottom:8px}
+    .hero h1 .h1-sub{font-size:12.6px;margin-top:8px}
+    .faq-q .t{font-size:15px}
+    .faq-a p{font-size:13.2px;padding-left:30px}
     .hero-thumbs{grid-column:2;grid-row:2;margin-top:-26px;position:relative;z-index:2}
     .hero-thumbs figure{height:84px}
     .cta-row{grid-template-columns:1.2fr 1fr;max-width:520px}
@@ -1166,8 +1248,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
 
       <div class="hero-copy">
-        <p class="eyebrow">i-sum CLEAN · 입주청소 · 이사청소 · 사이청소</p>
-        <h1>서울·경기 전역<br>청소의 기준을 <em>바꾸다.</em></h1>
+        <p class="eyebrow">i-sum CLEAN</p>
+        <h1>
+          <span class="h1-top">아이숨클린 · 입주청소·이사청소·사이청소</span>
+          <span class="h1-main">서울·경기·인천<br>청소의 기준을 <em>바꾸다.</em></span>
+          <span class="h1-sub">출장비 없음 · 방 개수 정찰제</span>
+        </h1>
         <p class="hero-keys">
           <span><b>대표 직접 참여·최종 검수</b></span><i aria-hidden="true">·</i>
           <span>정찰제</span><i aria-hidden="true">·</i>
@@ -1357,10 +1443,89 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
   </section>
 
-  <!-- ===================== 5. CTA + CHANNELS + FOOTER ===================== -->
+  <!-- ===================== 5. FAQ ===================== -->
+  <section class="sec sec--ivory" id="faq" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-no">04 / FAQ</p>
+        <h2 id="faqTitle">상담 전에 가장 많이 묻는 질문</h2>
+        <p class="sec-lead">가격·출장비·가전·A/S 기준을 먼저 확인하세요. 전체 16문항은 FAQ 페이지에 모아 두었습니다.</p>
+      </div>
+
+      <div class="faq" id="faqList">
+        <details class="faq-item" name="homefaq" open>
+          <summary class="faq-q">
+            <span class="n">Q1</span>
+            <span class="t">입주청소·이사청소·사이청소 정찰제 가격은 얼마인가요?</span>
+            <span class="faq-sign" aria-hidden="true"></span>
+          </summary>
+          <div class="faq-a">
+            <p>기본 요금은 원룸 <b>22만 원</b>, 투룸 <b>33만 원</b>, 3룸 <b>44만 원</b>, 4룸 <b>55만 원</b>입니다. 복층·사이청소는 인원을 더 투입해 같은 품질을 유지해야 해서 한 단계 위 요금입니다. 원룸 33만 원, 투룸 44만 원, 3룸 55만 원, 4룸 66만 원입니다. 서울·경기·인천 전 지역이 같은 <b>방 개수 정찰제</b>이고, 현장 추가금 없이 안내한 금액으로 진행합니다.</p>
+          </div>
+        </details>
+        <details class="faq-item" name="homefaq">
+          <summary class="faq-q">
+            <span class="n">Q2</span>
+            <span class="t">서울·경기·인천 출장비나 현장 추가금이 있나요?</span>
+            <span class="faq-sign" aria-hidden="true"></span>
+          </summary>
+          <div class="faq-a">
+            <p>아니요. 아이숨클린은 <b>서울·경기·인천 전 지역 별도 출장비 없이</b> 방 개수 정찰제로 동일하게 방문합니다. 원룸 22만 원, 투룸 33만 원, 3룸 44만 원, 4룸 55만 원이고 <b>현장 추가금 없이</b> 안내한 금액으로 진행합니다. 상담 010-3018-9441.</p>
+          </div>
+        </details>
+        <details class="faq-item" name="homefaq">
+          <summary class="faq-q">
+            <span class="n">Q3</span>
+            <span class="t">하청 없이 직영팀이 직접 시공하나요?</span>
+            <span class="faq-sign" aria-hidden="true"></span>
+          </summary>
+          <div class="faq-a">
+            <p>네. 아이숨클린은 <b>하청·재위탁 없는 직영팀이 직접 시공</b>하며, 현재 모든 현장 대표 직접 참여·최종 검수로 진행합니다. 계약 전에 직영팀인지 확인하는 방법은 <a href="https://isumclean.kr/guide/direct-team.html">직영팀 확인 가이드</a>에 정리했습니다.</p>
+          </div>
+        </details>
+        <details class="faq-item" name="homefaq">
+          <summary class="faq-q">
+            <span class="n">Q4</span>
+            <span class="t">가전과 에어컨도 포함되나요?</span>
+            <span class="faq-sign" aria-hidden="true"></span>
+          </summary>
+          <div class="faq-a">
+            <p>원룸·오피스텔은 <b>기본 가전 내부</b>까지 포함입니다. 투룸 이상은 현장에 가전이 있으면 동일한 기준으로 진행합니다. <b>에어컨 필터 청소는 기본</b>이고, 분해 청소는 별도 상담입니다.</p>
+          </div>
+        </details>
+        <details class="faq-item" name="homefaq">
+          <summary class="faq-q">
+            <span class="n">Q5</span>
+            <span class="t">A/S 및 예약금·취소·환불 기준은 어떻게 되나요?</span>
+            <span class="faq-sign" aria-hidden="true"></span>
+          </summary>
+          <div class="faq-a">
+            <p><b>A/S</b>는 현장 검수 즉시 보완하고, 시공일 포함 3일 이내 사진·영상으로 접수해 주시면 재방문해 보완합니다. <b>예약금</b>은 총 금액의 10%이고, 3일 전까지 100% 환불 · 2일 전 50% 환불 · 전일·당일 환불 불가입니다. <b>업체 사정으로 취소</b>되면 100% 전액 환불합니다.</p>
+          </div>
+        </details>
+        <details class="faq-item" name="homefaq">
+          <summary class="faq-q">
+            <span class="n">Q6</span>
+            <span class="t">일산·고양 외 지역도 방문하나요? 상담 시간은 언제인가요?</span>
+            <span class="faq-sign" aria-hidden="true"></span>
+          </summary>
+          <div class="faq-a">
+            <p>네. 일산·고양을 기반으로 <b>서울·경기·인천 전 지역</b>에 방문합니다. 상담은 010-3018-9441로 <b>매일 08:00~21:00</b> 받으며, 현장은 예약제로 운영합니다.</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="more-row">
+        <a class="more-btn" href="https://isumclean.kr/faq.html">전체 FAQ 보기 (16문항) <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <span class="more-path"><b>/faq.html</b><em>예약 · 금액 · 가전 · A/S · 환불 기준</em></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 6. CTA + CHANNELS + FOOTER ===================== -->
   <section class="contact" id="contact" aria-labelledby="contactTitle">
     <div class="wrap">
-      <p class="sec-no">04 / CONTACT</p>
+      <p class="sec-no">05 / CONTACT</p>
       <h2 id="contactTitle">서울·경기 전역에서<br>진행합니다.</h2>
       <p class="contact-lead">지역과 방 구조만 알려 주시면 금액은 바로 나옵니다.</p>
 
@@ -1499,8 +1664,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <span class="d">공간별 포함 항목과 같은 자리 전·후 사진</span>
       </a>
       <a class="dr-link" href="https://isumclean.kr/areas/">
-        <span class="l"><b>지역별 안내 12곳</b><span class="p">/areas/ →</span></span>
-        <span class="d">일산·고양부터 서울·경기 전역</span>
+        <span class="l"><b>지역별 안내 13곳</b><span class="p">/areas/ →</span></span>
+        <span class="d">일산·고양부터 서울·경기·인천 전역</span>
       </a>
       <a class="dr-link" href="https://isumclean.kr/faq.html">
         <span class="l"><b>자주 묻는 질문 FAQ 16문항</b><span class="p">/faq.html →</span></span>

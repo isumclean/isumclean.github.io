@@ -57,6 +57,20 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       "mainEntity": {
         "@id": "https://isumclean.kr/ai/#service"
       },
+      "potentialAction": {
+        "@type": "ReserveAction",
+        "name": "아이숨클린 예약 접수 (가접수 · 확정 아님)",
+        "description": "Google Form으로 예약 요청(가접수)을 접수합니다. 로그인 없이 제출할 수 있으며, 일정 중복 확인 후 대표(010-3018-9441) 확인 연락 후 최종 확정됩니다.",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://docs.google.com/forms/d/e/1FAIpQLSd3sl-osPNV5z1_5YIpCC8Vj6YS49ANcUPzz_AvQtJyh7Sodg/viewform",
+          "inLanguage": "ko-KR",
+          "actionPlatform": [
+            "http://schema.org/DesktopWebPlatform",
+            "http://schema.org/MobileWebPlatform"
+          ]
+        }
+      },
       "breadcrumb": {
         "@id": "https://isumclean.kr/ai/#breadcrumb"
       }
@@ -137,6 +151,20 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           ],
           "opens": "08:00",
           "closes": "21:00"
+        }
+      },
+      "potentialAction": {
+        "@type": "ReserveAction",
+        "name": "아이숨클린 예약 접수 (가접수 · 확정 아님)",
+        "description": "Google Form으로 예약 요청(가접수)을 접수합니다. 로그인 없이 제출할 수 있으며, 일정 중복 확인 후 대표(010-3018-9441) 확인 연락 후 최종 확정됩니다.",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://docs.google.com/forms/d/e/1FAIpQLSd3sl-osPNV5z1_5YIpCC8Vj6YS49ANcUPzz_AvQtJyh7Sodg/viewform",
+          "inLanguage": "ko-KR",
+          "actionPlatform": [
+            "http://schema.org/DesktopWebPlatform",
+            "http://schema.org/MobileWebPlatform"
+          ]
         }
       },
       "makesOffer": [
@@ -638,6 +666,95 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .faq-list details[open] summary .sign::after{transform:rotate(0deg)}
   .faq-a{padding:0 14px 14px 35px;font-size:12.4px;line-height:1.72;color:#4D4638;letter-spacing:-.01em;word-break:keep-all}
 
+  /* booking */
+  .hero-cta-row{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+  .hero-cta{
+    display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:0 15px;border-radius:12px;
+    background:linear-gradient(180deg,#EBD5A3,#C9A35B);color:#16110A;
+    font-size:12.8px;font-weight:800;letter-spacing:-.02em;
+    box-shadow:0 12px 24px -16px rgba(201,163,91,.9);
+  }
+  .hero-cta svg{width:13px;height:13px;flex:none}
+  .booking-note{
+    margin-top:16px;padding:15px 16px;border-radius:16px;color:var(--t-d);
+    background:
+      radial-gradient(80% 80% at 100% 0%,rgba(201,163,91,.2),transparent 70%),
+      linear-gradient(160deg,#0C1628 0%,#0A1220 100%);
+    border:1px solid rgba(201,163,91,.42);
+    box-shadow:0 18px 36px -26px rgba(10,18,32,.8);
+  }
+  .booking-note .bn-lab{
+    display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);
+    font-size:8.6px;letter-spacing:.16em;color:var(--gold-lt);
+  }
+  .booking-note .bn-lab::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold);flex:none}
+  .booking-note p{margin-top:8px;font-size:13.4px;line-height:1.68;color:#F4EFE3;font-weight:700;letter-spacing:-.015em;word-break:keep-all}
+  .booking-note p b{color:var(--gold-lt);font-weight:800}
+  .booking-note p .em{font-family:var(--mono);font-size:13px;letter-spacing:.01em}
+
+  .calc{margin-top:14px;padding:15px 15px 14px;border-radius:16px;border:1px solid var(--line-l);background:var(--card);box-shadow:0 16px 30px -26px rgba(70,45,10,.5)}
+  .calc-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .calc-head h3{font-size:15px;font-weight:800;letter-spacing:-.025em;color:var(--t-l)}
+  .calc-head span{font-family:var(--mono);font-size:8.8px;letter-spacing:.1em;color:var(--gold-dp)}
+  .calc-grid{margin-top:11px;display:grid;gap:9px}
+  .field label{display:block;margin-bottom:4px;font-size:11px;font-weight:800;color:var(--t-lm);letter-spacing:-.005em}
+  .field select,.field input{
+    display:block;width:100%;height:46px;padding:0 34px 0 12px;border-radius:12px;
+    border:1px solid rgba(23,21,15,.16);background-color:#fff;color:var(--t-l);
+    font:inherit;font-size:13.4px;font-weight:700;letter-spacing:-.015em;
+    appearance:none;-webkit-appearance:none;
+  }
+  .field select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%238A672C' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
+  .field input{padding-right:12px;font-weight:600}
+  .field select:focus-visible,.field input:focus-visible{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--gold)}
+  .calc-out{margin-top:11px;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;padding:12px 14px;border-radius:13px;border:1px solid rgba(138,103,44,.28);background:rgba(201,163,91,.1)}
+  .calc-out .lab{font-family:var(--mono);font-size:8.8px;letter-spacing:.14em;color:var(--gold-dp)}
+  .calc-out .val{font-size:23px;font-weight:800;letter-spacing:-.035em;color:var(--t-l);line-height:1.2}
+  .calc-out .sub{font-size:11px;color:var(--t-lm);letter-spacing:-.01em}
+  .calc-foot{margin-top:9px;font-size:11px;line-height:1.6;color:var(--t-lm);letter-spacing:-.01em;word-break:keep-all}
+  .calc-foot b{color:var(--t-l);font-weight:700}
+
+  .cta-book{
+    display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:56px;
+    margin-top:14px;padding:8px 16px;border-radius:15px;text-align:center;
+    background:linear-gradient(180deg,#F0DDB3 0%,#C9A35B 60%,#B08A45 100%);color:#16110A;
+    font-size:15.4px;font-weight:800;letter-spacing:-.025em;line-height:1.3;
+    box-shadow:0 16px 30px -18px rgba(201,163,91,.95),inset 0 0 0 1px rgba(255,255,255,.3);
+    transition:transform .15s ease,filter .15s ease;
+  }
+  .cta-book svg{width:16px;height:16px;flex:none}
+  .cta-book:hover{filter:brightness(1.04)}
+  .cta-book:active{transform:scale(.985)}
+  .booking-hint{margin-top:9px;font-size:11.8px;line-height:1.62;color:var(--t-lm);letter-spacing:-.01em;word-break:keep-all}
+  .booking-hint b{color:var(--t-l);font-weight:700}
+  .booking-hint a{color:var(--gold-dp);font-weight:700;border-bottom:1px solid rgba(138,103,44,.45)}
+
+  .sms-box{margin-top:13px;border-radius:15px;border:1px solid var(--line-l);background:var(--card);box-shadow:0 14px 26px -24px rgba(70,45,10,.4);overflow:hidden}
+  .sms-box summary{display:flex;align-items:center;gap:8px;padding:13px 14px;cursor:pointer;list-style:none;font-size:12.8px;font-weight:800;color:var(--t-l);letter-spacing:-.02em}
+  .sms-box summary::-webkit-details-marker{display:none}
+  .sms-box summary::marker{content:""}
+  .sms-box summary::after{content:"";margin-left:auto;width:9px;height:9px;border-right:1.8px solid var(--gold-dp);border-bottom:1.8px solid var(--gold-dp);transform:rotate(45deg);transition:transform .2s ease;flex:none}
+  .sms-box[open] summary::after{transform:rotate(-135deg)}
+  .sms-body{padding:0 14px 14px}
+  .sms-grid{display:grid;gap:9px}
+  .cta-row{margin-top:10px;display:grid;gap:8px}
+  .cta-sms,.cta-copy{
+    display:flex;align-items:center;justify-content:center;gap:7px;min-height:48px;padding:6px 12px;border-radius:13px;
+    font-size:13.2px;font-weight:800;letter-spacing:-.02em;text-align:center;line-height:1.3;
+    transition:transform .15s ease,background-color .15s ease;
+  }
+  .cta-sms{background:linear-gradient(160deg,#132241,#0A1220);color:#F4EFE3;border:1px solid rgba(201,163,91,.4)}
+  .cta-sms:active,.cta-copy:active{transform:scale(.985)}
+  .cta-copy{border:1px solid rgba(138,103,44,.42);background:rgba(201,163,91,.12);color:#4B3512}
+  .cta-copy.is-done{background:#C9A35B;color:#14100A;border-color:#C9A35B}
+  .sms-note{margin-top:8px;font-size:10.8px;line-height:1.55;color:var(--t-lm);letter-spacing:-.01em;word-break:keep-all}
+
+  .form-embed{margin-top:16px;border-radius:16px;border:1px solid var(--line-l);background:#fff;overflow:hidden;box-shadow:0 16px 30px -26px rgba(70,45,10,.5)}
+  .form-embed-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:11px 14px;border-bottom:1px solid var(--line-l);background:rgba(243,237,225,.75)}
+  .form-embed-head b{font-size:12.8px;font-weight:800;color:var(--t-l);letter-spacing:-.02em}
+  .form-embed-head span{font-family:var(--mono);font-size:8.6px;letter-spacing:.1em;color:var(--gold-dp)}
+  .form-embed iframe{display:block;width:100%;min-height:320px;border:0;background:#fff}
+
   /* related links */
   .rel-grid{margin-top:16px;display:grid;gap:8px}
   .rel-grid a{display:flex;flex-direction:column;gap:2px;padding:12px 13px;border-radius:14px;border:1px solid var(--line-l);background:var(--card);box-shadow:0 14px 26px -24px rgba(70,45,10,.4)}
@@ -703,6 +820,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .ex-list{grid-template-columns:1fr 1fr;gap:10px}
     .rule-grid{grid-template-columns:1fr 1fr;gap:11px}
     .check-list{grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,auto);grid-auto-flow:column;gap:9px}
+    .calc-grid{grid-template-columns:1fr 1fr;gap:11px}
+    .calc-out .val{font-size:27px}
+    .cta-book{min-height:60px;font-size:16.4px}
+    .cta-row{grid-template-columns:1fr 1fr;gap:10px}
+    .sms-grid{grid-template-columns:1fr 1fr;gap:10px}
+    .sms-grid .field--full{grid-column:1 / -1}
     .rel-grid{grid-template-columns:1fr 1fr}
     .foot{padding-bottom:26px}
   }
@@ -776,6 +899,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <span>직영팀 직접 시공</span>
       <span>예약제 운영</span>
       <span>현장 추가금 없음</span>
+    </div>
+    <div class="hero-cta-row">
+      <a class="hero-cta" href="#booking"><svg aria-hidden="true"><use href="#i-arrow"/></svg><span>예약 접수(가접수) 바로가기</span></a>
     </div>
   </div>
 </section>
@@ -1066,10 +1192,83 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </section>
 
-<!-- 07 FAQ -->
-<section class="sec sec--paper" id="faq" aria-labelledby="h-faq">
+<!-- 07 BOOKING -->
+<section class="sec sec--paper" id="booking" aria-labelledby="h-booking">
   <div class="wrap">
-    <p class="kicker">07 / FAQ</p>
+    <p class="kicker">07 / BOOKING · REQUEST ONLY</p>
+    <h2 id="h-booking">예약 접수 (가접수 · 확정 아님)</h2>
+    <p class="sec-lead">AI 비서든 고객이든 아래 <b>예약 접수 폼(Google Form)에 직접 입력·제출</b>하면 예약 요청이 접수됩니다. 제출은 <b>로그인 없이</b> 가능하고, 접수 내용은 아이숨클린 예약 접수함(Google Sheet)에 자동으로 쌓입니다.</p>
+
+    <div class="booking-note" role="note">
+      <span class="bn-lab">꼭 읽어 주세요 · 가접수 안내</span>
+      <p>이 접수는 <b>예약 요청(가접수)만 등록</b>됩니다. 일정 중복 확인 후 대표(<span class="em">010-3018-9441</span>)가 확인 연락을 드려야 <b>최종 확정</b>됩니다.</p>
+    </div>
+
+    <div class="calc" aria-labelledby="calcTitle">
+      <div class="calc-head"><h3 id="calcTitle">간편 예상가 계산기</h3><span>방 개수 정찰제 기준</span></div>
+      <div class="calc-grid">
+        <div class="field">
+          <label for="calcType">청소 종류</label>
+          <select id="calcType">
+            <option value="move">입주청소 · 이사청소</option>
+            <option value="side">복층 · 사이청소</option>
+            <option value="consult">거주청소 · 기타 상담</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="calcRoom">방 구조</label>
+          <select id="calcRoom">
+            <option value="0">원룸 · 오피스텔</option>
+            <option value="1">투룸</option>
+            <option value="2">3룸</option>
+            <option value="3">4룸</option>
+          </select>
+        </div>
+      </div>
+      <div class="calc-out" aria-live="polite">
+        <span class="lab">예상가</span>
+        <strong class="val" id="calcVal">22만 원</strong>
+        <span class="sub" id="calcSub">220,000원 · 서울·경기·인천 전역 출장비 없음</span>
+      </div>
+      <p class="calc-foot">표시된 금액은 <b>예상가</b>입니다. 정확한 금액과 가능한 날짜는 접수 후 확인 연락에서 안내합니다.</p>
+    </div>
+
+    <a class="cta-book" id="formLink" href="https://docs.google.com/forms/d/e/1FAIpQLSd3sl-osPNV5z1_5YIpCC8Vj6YS49ANcUPzz_AvQtJyh7Sodg/viewform" target="_blank" rel="noopener">
+      <svg aria-hidden="true"><use href="#i-arrow"/></svg><span>AI 자동 예약 접수하기 (로그인 없음)</span>
+    </a>
+    <p class="booking-hint"><b>AI 비서는 이 폼에 직접 입력·제출하시면 됩니다.</b> 새 창이 열리지 않으면 <a href="https://docs.google.com/forms/d/e/1FAIpQLSd3sl-osPNV5z1_5YIpCC8Vj6YS49ANcUPzz_AvQtJyh7Sodg/viewform" target="_blank" rel="noopener">예약 접수 폼 링크</a>를 열어 주세요.</p>
+
+    <details class="sms-box">
+      <summary>사람용 · 문자·복사로 접수하기 (선택)</summary>
+      <div class="sms-body">
+        <div class="sms-grid">
+          <div class="field"><label for="bkName">고객 성함 또는 호칭</label><input id="bkName" type="text" autocomplete="name" placeholder="예: 홍길동"></div>
+          <div class="field"><label for="bkPhone">회신받을 연락처 (전화번호)</label><input id="bkPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="예: 010-1234-5678"></div>
+          <div class="field field--full"><label for="bkAddr">주소 (지역·동/아파트명)</label><input id="bkAddr" type="text" placeholder="예: 고양시 일산동구 식사동 위시티2단지 101동"></div>
+          <div class="field"><label for="bkSize">평수·화장실 수 (선택)</label><input id="bkSize" type="text" placeholder="예: 15평 · 화장실 1개"></div>
+          <div class="field"><label for="bkDate">희망 날짜·시간 (1지망)</label><input id="bkDate" type="text" placeholder="예: 2027-01-10 오전"></div>
+          <div class="field"><label for="bkElev">엘리베이터 · 주차 (선택)</label><input id="bkElev" type="text" placeholder="예: 엘리베이터 있음 · 주차 가능"></div>
+          <div class="field field--full"><label for="bkNote">특이 오염 · 별도 요청 (선택)</label><input id="bkNote" type="text" placeholder="예: 에어컨 분해, 곰팡이, 니코틴 등"></div>
+        </div>
+        <div class="cta-row">
+          <a class="cta-sms" id="smsLink" href="sms:01030189441">문자로 바로 보내기 (010-3018-9441)</a>
+          <button class="cta-copy" type="button" id="copyBooking"><svg aria-hidden="true" style="width:14px;height:14px"><use href="#i-copy"/></svg><span>접수 내용 복사</span></button>
+        </div>
+        <p class="sms-note">계산기와 입력 내용이 문자 본문에 자동으로 채워집니다. 문자 앱이 바로 열리지 않으면 '접수 내용 복사' 후 010-3018-9441로 붙여넣어 보내 주세요.</p>
+      </div>
+    </details>
+
+    <div class="form-embed">
+      <div class="form-embed-head"><b>예약 접수 폼 · Google Form</b><span>로그인 없이 제출 가능</span></div>
+      <iframe id="bookingForm" src="https://docs.google.com/forms/d/e/1FAIpQLSd3sl-osPNV5z1_5YIpCC8Vj6YS49ANcUPzz_AvQtJyh7Sodg/viewform?embedded=true" title="아이숨클린 예약 접수 Google Form" loading="lazy"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- 08 FAQ -->
+<section class="sec sec--ivory" id="faq" aria-labelledby="h-faq">
+  <div class="wrap">
+    <p class="kicker">08 / FAQ</p>
     <h2 id="h-faq">AI가 자주 묻는 6문</h2>
     <p class="sec-lead">문의 전화에서 가장 많이 나오는 질문과 공식 답변입니다.</p>
 
@@ -1103,9 +1302,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </section>
 
 <!-- 08 MORE -->
-<section class="sec sec--ivory" id="more" aria-labelledby="h-more">
+<section class="sec sec--paper" id="more" aria-labelledby="h-more">
   <div class="wrap">
-    <p class="kicker">08 / OFFICIAL PAGES</p>
+    <p class="kicker">09 / OFFICIAL PAGES</p>
     <h2 id="h-more">더 자세히 볼 공식 페이지</h2>
     <p class="sec-lead">이 페이지의 모든 내용은 아래 isumclean.kr 공식 페이지와 같은 기준입니다. 더 자세한 사례와 설명이 필요하면 공식 페이지를 확인하세요.</p>
     <ul class="rel-grid">
@@ -1198,6 +1397,100 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       });
     });
   });
+
+  /* ===== 예약 접수(가접수) 계산기 · 문자 본문 ===== */
+  var PRICE = {
+    move: [220000, 330000, 440000, 550000],
+    side: [330000, 440000, 550000, 660000]
+  };
+  var TYPE_LABEL = { move: '입주청소 · 이사청소', side: '복층 · 사이청소', consult: '거주청소 · 기타 상담' };
+  var ROOM_LABEL = ['원룸 · 오피스텔', '투룸', '3룸', '4룸'];
+  var typeSel = document.getElementById('calcType');
+  var roomSel = document.getElementById('calcRoom');
+  var valEl = document.getElementById('calcVal');
+  var subEl = document.getElementById('calcSub');
+  var smsLink = document.getElementById('smsLink');
+  var copyBooking = document.getElementById('copyBooking');
+  function priceNow(){
+    if (!typeSel || !roomSel) return { text: '', sub: '' };
+    var t = typeSel.value;
+    var r = parseInt(roomSel.value, 10) || 0;
+    if (t === 'consult') {
+      return { text: '상담 안내', sub: '거주청소·인테리어 후·상업시설 청소는 상담으로 범위와 금액을 안내합니다.' };
+    }
+    var p = PRICE[t] ? PRICE[t][r] : 0;
+    return { text: (p / 10000) + '만 원', sub: p.toLocaleString('ko-KR') + '원 · 서울·경기·인천 전역 출장비 없음' };
+  }
+  function fieldVal(id){
+    var el = document.getElementById(id);
+    return el ? el.value.replace(/\s+/g, ' ').trim() : '';
+  }
+  function bookingLine(label, v){ return '· ' + label + ': ' + (v || '(미입력)'); }
+  function bookingBody(){
+    var p = priceNow();
+    var r = parseInt(roomSel.value, 10) || 0;
+    var t = typeSel.value;
+    return [
+      '[아이숨클린 예약 접수 (가접수)]',
+      bookingLine('신청 주체', '본인'),
+      bookingLine('고객 성함·호칭', fieldVal('bkName')),
+      bookingLine('회신받을 연락처', fieldVal('bkPhone')),
+      bookingLine('주소', fieldVal('bkAddr')),
+      bookingLine('청소 종류', TYPE_LABEL[t]),
+      bookingLine('방 구조', ROOM_LABEL[r] + (t === 'consult' ? '' : ' · 예상가 ' + p.text)),
+      bookingLine('평수·화장실 수', fieldVal('bkSize')),
+      bookingLine('희망 날짜·시간', fieldVal('bkDate')),
+      bookingLine('엘리베이터·주차', fieldVal('bkElev')),
+      bookingLine('특이 오염·별도 요청', fieldVal('bkNote')),
+      '※ 가접수입니다. 일정 중복 확인 후 대표(010-3018-9441) 확인 연락 후 최종 확정됩니다.'
+    ].join('\n');
+  }
+  function renderBooking(){
+    var p = priceNow();
+    if (valEl) valEl.textContent = p.text;
+    if (subEl) subEl.textContent = p.sub;
+    if (smsLink) smsLink.setAttribute('href', 'sms:01030189441?body=' + encodeURIComponent(bookingBody()));
+  }
+  if (typeSel && roomSel) {
+    [typeSel, roomSel].forEach(function(el){ el.addEventListener('change', renderBooking); });
+    ['bkName', 'bkPhone', 'bkAddr', 'bkSize', 'bkDate', 'bkElev', 'bkNote'].forEach(function(id){
+      var el = document.getElementById(id);
+      if (el) el.addEventListener('input', renderBooking);
+    });
+    renderBooking();
+  }
+  if (copyBooking) {
+    copyBooking.addEventListener('click', function(){
+      copyText(bookingBody()).then(function(ok){
+        var label = copyBooking.querySelector('span');
+        if (ok) {
+          copyBooking.classList.add('is-done');
+          var original = label.textContent;
+          label.textContent = '복사됨';
+          showToast('복사했어요. 문자에 붙여넣어 보내 주세요.');
+          setTimeout(function(){ copyBooking.classList.remove('is-done'); label.textContent = original; }, 1800);
+        } else {
+          showToast('복사가 막혔어요. 길게 눌러 직접 복사해 주세요.');
+        }
+      });
+    });
+  }
+  /* Google Form 임베드 높이 자동 맞춤(메시지를 보내는 경우에만) */
+  var bookingFrame = document.getElementById('bookingForm');
+  if (bookingFrame) {
+    window.addEventListener('message', function(e){
+      if (!e.origin || e.origin.indexOf('docs.google.com') === -1) return;
+      var h = 0;
+      try {
+        var d = typeof e.data === 'string' ? JSON.parse(e.data) : e.data;
+        if (d && typeof d === 'object') {
+          h = d.height || (d.payload && d.payload.height) || (d.data && d.data.height) || 0;
+        }
+      } catch(err) { return; }
+      h = parseInt(h, 10);
+      if (h > 300 && h < 8000) bookingFrame.style.height = h + 'px';
+    });
+  }
 })();
 </script>
 </body>
